@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panda egg hatchery</title>
+<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#40b8ef,#0e1a46);--sky2:light-dark(#c4f0ff,#2c4290);
+--hill1:light-dark(#8ede62,#2f7a45);--hill2:light-dark(#5cbf48,#215f37);
+--band:light-dark(#3b9e3d,#17432a);--band2:light-dark(#2a8fd0,#15285c);
+--card:light-dark(#fff,#1f2d5e);--card2:light-dark(#f2f9ff,#273872);
+--ink:light-dark(#2d2240,#f4f0ff);--soft:light-dark(#625a78,#c2bde0);
+--sun:light-dark(#ffd23f,#f3efcf);--cloud:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14));
+--acc:#ffcf33;--line:#2d2240;
+--r0:#7d8aa3;--r1:#2fae52;--r2:#2b7fe8;--r3:#9447f5;--r4:#e89a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--band);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--line)}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
+.o{stroke:#2d2240;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* stage */
+#stage{position:relative;min-height:clamp(470px,68vh,600px);background:linear-gradient(var(--sky1),var(--sky2) 70%);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+#sun{position:absolute;width:clamp(70px,11vw,110px);aspect-ratio:1;border-radius:50%;background:var(--sun);top:clamp(90px,16%,120px);right:7%;box-shadow:0 0 0 16px color-mix(in srgb,var(--sun) 28%,transparent),0 0 0 34px color-mix(in srgb,var(--sun) 12%,transparent);z-index:-2}
+.cloud{position:absolute;height:34px;border-radius:40px;background:var(--cloud);z-index:-2;animation:drift 50s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:48px;height:48px;left:18px;top:-24px}.cloud::after{width:34px;height:34px;left:56px;top:-14px}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
+#hills{position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:-1}
+#bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between;padding:clamp(14px,2.4vw,26px) max(4vw,16px) 0}
+#bar h1{font-size:clamp(32px,5vw,52px);max-width:9.5em}
+#bar h1 small{display:block;font-size:17px;font-weight:500;color:var(--ink);opacity:.85;margin-top:6px;line-height:1.3}
+#stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 var(--line)}
+#coins b{font-size:clamp(26px,3.6vw,36px);line-height:1}
+#coins .coin{width:44px;height:44px}
+#rate{font-size:15px;line-height:1.25;color:var(--soft)}
+#rate b{color:var(--ink)}
+#snd{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--line);padding:0}
+#snd svg{width:26px;height:26px}
+#mid{flex:1;display:grid;place-items:center;padding:10px 16px 18px;position:relative;z-index:2}
+#nest{position:relative;display:grid;justify-items:center}
+#tap{width:clamp(160px,34vw,230px);aspect-ratio:.86;border:0;background:none;padding:0;position:relative;z-index:2;transition:transform .08s}
+#tap:active{transform:scale(.94)}
+#tap svg{width:100%;height:100%;overflow:visible}
+#tap.coinmode{aspect-ratio:1}
+#tap.shake{animation:shake .25s}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#tap.coinmode.shake{animation:boop .18s}
+@keyframes boop{50%{transform:scale(.9)}}
+#nestimg{width:clamp(190px,40vw,270px);margin-top:-34px;position:relative;z-index:1}
+#hint{margin-top:6px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 16px;text-align:center;font-weight:600;font-size:17px;box-shadow:0 4px 0 var(--line);min-width:min(260px,80vw)}
+#prog{height:12px;border-radius:9px;background:var(--card2);border:2px solid var(--line);margin-top:6px;overflow:hidden}
+#prog i{display:block;height:100%;background:var(--acc);border-right:2px solid var(--line);transition:width .12s}
+#queue{position:absolute;left:100%;bottom:58px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:600;margin-left:6px}
+#queue svg{width:34px;height:40px}
+#pets{position:absolute;inset:auto 0 0 0;height:30%;z-index:1;pointer-events:none}
+.pet{position:absolute;width:clamp(56px,9.5vw,92px);transform:translateX(-50%);animation:bob 2.4s ease-in-out infinite}
+.pet svg{width:100%;display:block}
+@keyframes bob{50%{translate:0 -8px}}
+.float{position:absolute;z-index:5;pointer-events:none;font-weight:700;font-size:26px;color:#fff;-webkit-text-stroke:1.5px var(--line);paint-order:stroke;animation:up .9s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+
+/* shop */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px;color:#fff}
+.head h2{font-size:clamp(32px,4.4vw,46px)}
+.head p{margin:0;font-size:17px;max-width:44em}
+#shop,#ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;gap:12px}
+.etop{display:flex;gap:12px;align-items:center}
+.etop svg{width:76px;height:84px;flex:none}
+.etop h3{font-size:24px}
+.price{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;margin-top:4px}
+.price .coin{width:26px;height:26px}
+.odds{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.odds li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;line-height:1.2;background:var(--card2);border-radius:12px;padding:3px 8px 3px 3px}
+.odds svg{width:40px;height:40px;display:block}
+.odds span b{display:block;font-weight:600}
+.odds em{font-style:normal;font-weight:700;font-size:16px}
+.rc{font-size:13px;font-weight:600}
+.unk svg{filter:brightness(0);opacity:.4}
+.buy{min-height:54px;border:3px solid var(--line);border-radius:16px;background:var(--acc);font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--line);margin-top:auto;padding:6px 10px;line-height:1.2}
+.buy:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.buy:disabled{background:var(--card2);color:var(--soft);cursor:default;font-size:16px}
+#ups{margin-top:16px}
+.up{flex-direction:row;align-items:center;flex-wrap:wrap}
+.up svg{width:56px;height:56px;flex:none}
+.up div{flex:1 1 150px}
+.up h3{font-size:21px}
+.up p{margin:2px 0 0;font-size:15px;color:var(--soft);line-height:1.3}
+.up .buy{flex:1 1 100%}
+
+/* book */
+#bookband{background:var(--band2)}
+#found{display:flex;align-items:center;gap:12px;font-weight:600}
+#found .meter{width:min(240px,50vw);height:16px;border-radius:9px;background:rgba(255,255,255,.3);border:2px solid #fff;overflow:hidden}
+#found .meter i{display:block;height:100%;background:var(--acc)}
+.shelf{margin-bottom:22px}
+.shelf h3{color:#fff;font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.shelf h3 svg{width:28px;height:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:12px}
+.slot{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 10px 12px;text-align:center;box-shadow:0 5px 0 var(--line);position:relative}
+.slot svg{width:min(110px,100%);display:block;margin:0 auto}
+.slot b{display:block;font-size:17px;line-height:1.15;margin-top:4px}
+.slot small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.tag{display:inline-block;color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin-top:4px}
+.cnt{position:absolute;top:8px;right:8px;background:var(--acc);border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;padding:0 8px;color:#2d2240}
+foot{display:block}
+#foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:#fff;margin-top:12px;font-size:15px}
+#foot p{margin:0;max-width:40em}
+#reset{min-height:44px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;padding:6px 16px;font-weight:600}
+
+/* reveal */
+#pop{position:fixed;inset:0;background:rgba(20,10,45,.62);display:none;place-items:center;z-index:50;padding:16px}
+#pop.on{display:grid}
+.box{background:var(--card);border:4px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);width:min(420px,100%);padding:22px;text-align:center;position:relative;overflow:hidden}
+.rays{position:absolute;left:50%;top:150px;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 10deg,transparent 10deg 20deg);opacity:.22;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.box>*{position:relative}.box>.rays{position:absolute}
+.box .big{width:min(240px,64vw);margin:0 auto;display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2)}}
+.box h2{font-size:clamp(32px,8vw,44px);margin-top:6px}
+.box .tag{font-size:18px;padding:3px 16px}
+.box p{margin:10px 0 16px;font-size:18px}
+#yay{width:100%}
+.conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:60;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sh" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity=".2"/></radialGradient>
+</defs></svg>
+
+<main>
+<section id="stage">
+  <div id="sun"></div>
+  <div class="cloud" style="top:22%;width:120px;animation-delay:-8s"></div>
+  <div class="cloud" style="top:38%;width:90px;animation-duration:70s;animation-delay:-40s"></div>
+  <svg id="hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q70 20 150 60 T300 50 T400 60 V160 H0Z" fill="var(--hill1)"/>
+    <path d="M0 110 Q90 70 200 100 T400 90 V160 H0Z" fill="var(--hill2)"/>
+    <g stroke="#2d2240" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+      <path d="M18 58 V24 M14 40 L18 36 M22 32 L18 28 M30 54 V30 M30 42 L35 38" fill="none" stroke="#2f8a3c" stroke-width="3.2" opacity="1"/>
+      <path d="M372 54 V18 M372 30 L378 26 M366 40 L372 36 M384 56 V32 M384 44 L389 40" fill="none" stroke="#2f8a3c" stroke-width="3.2" opacity="1"/>
+    </g>
+  </svg>
+
+  <div id="bar">
+    <h1>Panda egg hatchery<small>Tap to earn bamboo coins. Buy eggs. Hatch every panda!</small></h1>
+    <div id="stats">
+      <div class="pill" id="coins" aria-live="polite"><span class="coinslot"></span><b id="cn">0</b></div>
+      <div id="rate"><b id="cps">0</b> coins each second<br>each tap gives <b id="tp">1</b></div>
+      <button id="snd" aria-label="Sound on" aria-pressed="true"></button>
+    </div>
+  </div>
+
+  <div id="mid">
+    <div id="nest">
+      <button id="tap" aria-label="Tap the coin to earn coins"></button>
+      <svg id="nestimg" viewBox="0 0 200 60" aria-hidden="true">
+        <ellipse cx="100" cy="34" rx="92" ry="22" fill="#a86b35" class="o"/>
+        <path d="M18 30 Q60 46 100 38 T182 30 M28 40 Q80 52 130 44 T176 40 M40 24 L70 34 M150 22 L120 34" fill="none" stroke="#6e4220" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 22 Q100 4 170 22" fill="none" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div id="queue"></div>
+      <div id="hint"><span id="ht">Tap the coin!</span><div id="prog" hidden><i></i></div></div>
+    </div>
+  </div>
+  <div id="pets" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="shopband">
+  <div class="wrap">
+    <div class="head"><h2>Egg shop</h2><p>Bigger eggs cost more coins but hide rarer pandas. Each panda you hatch earns coins for you, even when you stop tapping.</p></div>
+    <div id="shop"></div>
+    <div id="ups"></div>
+  </div>
+</section>
+
+<section class="band" id="bookband">
+  <div class="wrap">
+    <div class="head"><h2>Panda book</h2><div id="found"></div></div>
+    <div id="book"></div>
+    <div id="foot">
+      <p>Coins are pretend and are only earned by tapping. Nothing in this game costs real money. Your pandas are saved on this device.</p>
+      <button id="reset">Start over</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn">
+  <div class="box" id="pbox"></div>
+</div>
+
+<script>
+{
+const O='#2d2240';
+const R=[{n:'Common',p:50},{n:'Uncommon',p:28},{n:'Rare',p:14},{n:'Epic',p:6},{n:'Legendary',p:2}];
+const RC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)','var(--r4)'];
+const INC=[1,3,8,25,80];
+const EGGS=[
+ {name:'Bamboo egg',price:25,hp:10,c:'#fff3d1',p:'#8fd46a',kind:'spots'},
+ {name:'Forest egg',price:150,hp:16,c:'#a3e07a',p:'#2f8a3c',kind:'zig'},
+ {name:'Snowy egg',price:800,hp:24,c:'#dff4ff',p:'#7cc6f2',kind:'flakes'},
+ {name:'Rainbow egg',price:4000,hp:34,c:'#c9a6ff',p:'#ffd23f',kind:'stars'}];
+// c body/face, d dark parts, x extras
+const P=[
+ ['Classic panda',0,{c:'#fbfbf7',d:'#2f2c3a'}],
+ ['Sleepy panda',0,{c:'#fbfbf7',d:'#3a3550',x:['sleepy','nightcap']}],
+ ['Red panda',0,{c:'#e8662a',d:'#6b2a14',red:1,x:['tail']}],
+ ['Chef panda',0,{c:'#fbfbf7',d:'#2f2c3a',x:['chef','bamboo']}],
+ ['Golden panda',0,{c:'#ffe27a',d:'#b47a12',x:['crown']}],
+ ['Leafy panda',1,{c:'#fbfbf7',d:'#2f2c3a',x:['leaf']}],
+ ['Mushroom panda',1,{c:'#fbfbf7',d:'#3b3346',x:['mushroom']}],
+ ['Brown panda',1,{c:'#f3e6d4',d:'#7a4f2e'}],
+ ['Explorer panda',1,{c:'#fbfbf7',d:'#2f2c3a',x:['safari','bag']}],
+ ['Flower panda',1,{c:'#fff4f8',d:'#4a3550',x:['flowers']}],
+ ['Snow panda',2,{c:'#fbfbf7',d:'#2f2c3a',x:['scarf']}],
+ ['Ice panda',2,{c:'#e3f6ff',d:'#3f6fb3',x:['icy']}],
+ ['Cozy panda',2,{c:'#fbfbf7',d:'#2f2c3a',x:['muffs','scarf']}],
+ ['Snowflake panda',2,{c:'#f4fbff',d:'#2d4c8c',x:['flake','sparkle']}],
+ ['Crystal panda',2,{c:'#d9f3ff',d:'#5b7fe0',x:['crystal','sparkle','crown']}],
+ ['Bubblegum panda',3,{c:'#ffe1ef',d:'#e0559a'}],
+ ['Star panda',3,{c:'#fbfbf7',d:'#2f2c3a',x:['star']}],
+ ['Cloud panda',3,{c:'#ffffff',d:'#7d8fd8',x:['wings']}],
+ ['Unicorn panda',3,{c:'#fff7fd',d:'#a061d8',x:['horn','mane']}],
+ ['Rainbow panda',3,{c:'#fffdf5',d:'rainbow',x:['crown','sparkle','mane']}]
+].map(([name,egg,s],i)=>({id:i,name,egg,r:i%5,...s,x:s.x||[]}));
+
+const star5=(cx,cy,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'Z'};
+const star4=(cx,cy,r)=>`M${cx} ${cy-r}Q${cx} ${cy} ${cx+r} ${cy}Q${cx} ${cy} ${cx} ${cy+r}Q${cx} ${cy} ${cx-r} ${cy}Q${cx} ${cy} ${cx} ${cy-r}Z`;
+const mir=s=>s+`<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
+const RB=['#ff5d73','#ff9f1c','#ffd23f','#4cc96b','#3aa6ff','#9b5cff'];
+
+function sprite(a){
+  const h=k=>a.x.includes(k), c=a.c, rb=a.d==='rainbow';
+  const d=i=>rb?RB[i%6]:a.d;
+  let s=`<ellipse cx="50" cy="95" rx="26" ry="4" fill="#000" opacity=".15"/>`;
+  // back layer
+  if(h('mane')){const cs=rb?RB:['#ff9ad5','#ffd23f','#8fe3ff','#c9a6ff','#ff9ad5','#9be89b'];
+    const pts=[[64,18],[73,24],[78,33],[80,43],[79,53],[76,62]];
+    s+=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${O}"/>`).join('')+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7.2" fill="${cs[i]}"/>`).join('')}
+  if(h('wings'))s+=mir(`<path class="o" d="M30 70 C10 66 4 52 10 46 C14 54 20 54 22 50 C24 58 30 58 32 56Z" fill="#fff"/>`);
+  if(h('tail'))s+=`<g transform="rotate(30 78 72)"><ellipse class="o" cx="78" cy="72" rx="9" ry="19" fill="${c}"/><path d="M70 64 H86 M69.5 74 H86.5" stroke="${a.d}" stroke-width="4"/></g>`;
+  if(h('crystal'))s+=`<path class="o" d="M14 70 L20 52 L26 70Z M76 72 L82 50 L88 72Z" fill="#a8e4ff" opacity=".9"/>`;
+  // body
+  s+=`<ellipse class="o" cx="50" cy="75" rx="21" ry="17" fill="${a.red?a.d:c}"/>`;
+  if(!a.red)s+=`<path class="o" d="M30 66 Q50 56 70 66 L68 74 Q50 66 32 74Z" fill="${d(4)}"/>`;
+  s+=`<ellipse cx="50" cy="75" rx="21" ry="17" fill="url(#sh)"/>`;
+  s+=mir(`<ellipse class="o" cx="31" cy="74" rx="6" ry="9" transform="rotate(25 31 74)" fill="${d(5)}"/><ellipse class="o" cx="40" cy="90" rx="8" ry="5" fill="${d(2)}"/>`);
+  if(h('scarf'))s+=`<path class="o" d="M30 62 Q50 72 70 62 L71 69 Q50 79 29 69Z" fill="#ff5d73"/><path class="o" d="M58 70 L62 86 L54 86 L52 72Z" fill="#ff5d73"/>`;
+  if(h('bag'))s+=`<path d="M32 64 L66 88" stroke="#8a5a2c" stroke-width="4"/><rect class="o" x="60" y="80" width="14" height="11" rx="3" fill="#c98a4b"/>`;
+  if(h('bamboo'))s+=`<g transform="rotate(-20 70 76)"><rect class="o" x="66" y="56" width="8" height="36" rx="3" fill="#7ccf4d"/><path d="M66 68 H74 M66 80 H74" stroke="${O}" stroke-width="2"/></g>`;
+  // ears
+  if(a.red)s+=mir(`<path class="o" d="M28 36 L27 13 L46 24Z" fill="${c}"/><path d="M31 31 L31 19 L41 25Z" fill="#fff"/>`);
+  else s+=`<circle class="o" cx="30" cy="25" r="10" fill="${d(0)}"/><circle class="o" cx="70" cy="25" r="10" fill="${d(1)}"/>`;
+  // head
+  s+=`<circle class="o" cx="50" cy="45" r="25" fill="${c}"/>`;
+  if(a.red)s+=`<path d="M30 46 Q34 64 50 66 Q66 64 70 46 Q60 54 50 50 Q40 54 30 46Z" fill="#fff6ea"/><ellipse cx="36" cy="34" rx="5" ry="4" fill="#fff6ea"/><ellipse cx="64" cy="34" rx="5" ry="4" fill="#fff6ea"/>`;
+  s+=`<circle cx="50" cy="45" r="25" fill="url(#sh)"/>`;
+  if(h('icy'))s+=`<path d="M32 30 Q38 24 44 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  // patches
+  if(!a.red)s+=`<ellipse cx="40" cy="46" rx="7" ry="9.5" transform="rotate(28 40 46)" fill="${d(3)}"/><ellipse cx="60" cy="46" rx="7" ry="9.5" transform="rotate(-28 60 46)" fill="${d(4)}"/>`;
+  // eyes
+  if(h('sleepy'))s+=`<path d="M36 47 Q40 51 44 47 M56 47 Q60 51 64 47" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text x="70" y="22" font-size="11" font-weight="700" fill="${O}" font-family="Fredoka,sans-serif">z</text><text x="78" y="13" font-size="8" font-weight="700" fill="${O}" font-family="Fredoka,sans-serif">z</text>`;
+  else{const ec=a.red?O:'#1a1424';for(const x of[41,59])s+=`<ellipse cx="${x}" cy="46" rx="4" ry="5" fill="${ec}"/><circle cx="${x-1.3}" cy="44" r="1.6" fill="#fff"/><circle cx="${x+1.2}" cy="48" r=".8" fill="#fff"/>`}
+  // nose, mouth, blush
+  s+=`<ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="${O}"/><path d="M45.5 57 Q47.7 60 50 57 Q52.3 60 54.5 57" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="32" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/><ellipse cx="68" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/>`;
+  // hats and top things
+  if(h('muffs'))s+=`<path d="M27 38 Q50 6 73 38" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M27 38 Q50 6 73 38" fill="none" stroke="#ff5d73" stroke-width="3.6" stroke-linecap="round"/><circle class="o" cx="26" cy="40" r="8" fill="#fff"/><circle class="o" cx="74" cy="40" r="8" fill="#fff"/>`;
+  if(h('nightcap'))s+=`<path class="o" d="M30 28 Q48 4 72 26 Q78 10 90 20" fill="#7d8fd8"/><path class="o" d="M28 30 Q50 18 72 28 L72 32 Q50 24 28 34Z" fill="#fff"/><circle class="o" cx="90" cy="21" r="5" fill="#fff"/>`;
+  if(h('chef'))s+=`<path class="o" d="M34 26 C24 22 26 6 38 10 C40 0 60 0 62 10 C74 6 76 22 66 26Z" fill="#fff"/><rect class="o" x="35" y="23" width="30" height="8" rx="2" fill="#fff"/>`;
+  if(h('crown'))s+=`<path class="o" d="M37 23 L36 9 L43 15 L50 5 L57 15 L64 9 L63 23Z" fill="#ffd23f"/><circle cx="50" cy="18" r="2.4" fill="#ff5d73"/><circle cx="42" cy="19" r="1.6" fill="#3aa6ff"/><circle cx="58" cy="19" r="1.6" fill="#3aa6ff"/>`;
+  if(h('leaf'))s+=`<path class="o" d="M50 22 C46 8 56 2 66 4 C64 14 58 20 50 22Z" fill="#6fcf4f"/><path d="M50 22 Q56 12 64 6" fill="none" stroke="#2f8a3c" stroke-width="1.6"/>`;
+  if(h('mushroom'))s+=`<rect class="o" x="45" y="14" width="10" height="10" rx="3" fill="#fff4e0"/><path class="o" d="M30 17 C30 0 70 0 70 17Z" fill="#ff5d5d"/><circle cx="42" cy="10" r="3" fill="#fff"/><circle cx="56" cy="8" r="2.4" fill="#fff"/><circle cx="62" cy="14" r="2" fill="#fff"/>`;
+  if(h('safari'))s+=`<ellipse class="o" cx="50" cy="24" rx="30" ry="6" fill="#d9b26a"/><path class="o" d="M34 23 C34 6 66 6 66 23Z" fill="#e8c57f"/><path d="M34 19 H66" stroke="#8a5a2c" stroke-width="3"/>`;
+  if(h('flowers'))s+=[[32,26,'#ff7aa2'],[42,20,'#ffd23f'],[50,18,'#ff9ad5'],[58,20,'#8fd3ff'],[68,26,'#ff7aa2']].map(([x,y,f])=>`<circle class="o" cx="${x}" cy="${y}" r="5.4" fill="${f}"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff6c2"/>`).join('');
+  if(h('horn'))s+=`<path class="o" d="M45 22 L50 1 L55 22Z" fill="#ffd23f"/><path d="M46.5 16 L53 13 M47.6 10 L52 8" stroke="${O}" stroke-width="1.5"/>`;
+  if(h('star'))s+=`<path class="o" d="${star5(50,30,7)}" fill="#ffd23f"/>`;
+  if(h('flake'))s+=`<g stroke="#3aa6ff" stroke-width="2.4" stroke-linecap="round"><path d="M50 22 V38 M43 26 L57 34 M57 26 L43 34"/></g>`;
+  if(a.r>=3||h('sparkle'))s+=[[12,30,6],[88,38,5],[16,58,4],[86,10,4]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${a.name}">${s}</svg>`;
+}
+
+let eid=0;
+const EP='M50 6C72 6 86 40 86 62C86 84 70 96 50 96C30 96 14 84 14 62C14 40 28 6 50 6Z';
+function eggSvg(e,crack=0){
+  const k=++eid;let p='';
+  if(e.kind=='spots')p=[[34,40,8],[62,28,6],[66,62,10],[36,78,7],[52,52,5],[22,60,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${e.p}"/>`).join('');
+  if(e.kind=='zig')p=`<path d="M0 54 L12 44 L24 54 L36 44 L48 54 L60 44 L72 54 L84 44 L100 56 V68 L84 58 L72 68 L60 58 L48 68 L36 58 L24 68 L12 58 L0 68Z" fill="${e.p}"/><path d="M50 14 C44 22 48 30 50 32 C52 30 56 22 50 14Z" fill="${e.p}"/>`;
+  if(e.kind=='flakes')p=[[36,34,7],[64,48,9],[40,70,8],[66,80,5],[54,20,4]].map(([x,y,r])=>`<path d="M${x} ${y-r}V${y+r}M${x-r*.87} ${y-r/2}L${x+r*.87} ${y+r/2}M${x+r*.87} ${y-r/2}L${x-r*.87} ${y+r/2}" stroke="${e.p}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  if(e.kind=='stars')p=RB.map((col,i)=>`<rect x="0" y="${58+i*5}" width="100" height="5" fill="${col}" opacity=".85"/>`).join('')+[[36,32,7],[62,42,9],[52,18,4]].map(([x,y,r])=>`<path d="${star5(x,y,r)}" fill="${e.p}"/>`).join('');
+  const cr=['M50 7 L45 24 L54 32 L47 44','M47 44 L39 52 L45 60 M54 32 L67 38 L62 48','M15 64 L28 58 L34 66 L44 60 L56 68 L66 60 L76 66 L85 62'].slice(0,crack).map(d=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ec${k}"><path d="${EP}"/></clipPath></defs><ellipse cx="50" cy="97" rx="28" ry="3.5" fill="#000" opacity=".15"/><g clip-path="url(#ec${k})"><path d="${EP}" fill="${e.c}"/>${p}<path d="${EP}" fill="url(#sh)"/></g>${cr}<path d="${EP}" fill="none" class="o" stroke-width="3"/></svg>`;
+}
+const coinSvg=(cls='coin')=>`<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><circle class="o" cx="20" cy="20" r="17" fill="#ffcf33"/><circle cx="20" cy="20" r="12" fill="none" stroke="#e0a100" stroke-width="2"/><g transform="rotate(-25 20 20)"><rect x="17" y="9" width="6" height="22" rx="2" fill="#7ccf4d" stroke="#2f6b2a" stroke-width="1.4"/><path d="M17 16H23M17 24H23" stroke="#2f6b2a" stroke-width="1.4"/></g><path d="M9 13 Q12 8 17 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></svg>`;
+const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en-US'):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'K':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M'};
+const $=id=>document.getElementById(id);
+
+// state
+let S;
+const fresh=()=>({coins:0,tapL:0,hatchL:0,owned:{},queue:[],sound:true});
+const tapPow=()=>1+S.tapL*2;
+const crackPow=()=>1+S.hatchL;
+const tapCost=()=>Math.round(15*1.8**S.tapL);
+const hatchCost=()=>Math.round(60*2.4**S.hatchL);
+const HMAX=6;
+const cps=()=>P.reduce((t,a)=>t+(S.owned[a.id]||0)*INC[a.r],0);
+const save=()=>{try{localStorage.setItem('pandaHatchery1',JSON.stringify(S))}catch(e){}};
+
+// sound
+let ac;
+function tone(f,t=.08,type='triangle',v=.12,at=0){
+  if(!S.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.02)}catch(e){}
+}
+const sndIcon=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z" fill="#ffcf33" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>${S.sound?`<path d="M16 9Q18 12 16 15M18.5 6.5Q22.5 12 18.5 17.5" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`:`<path d="M16 9L21 15M21 9L16 15" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`}</svg>`;
+
+// render
+function renderTop(){
+  $('cn').textContent=fmt(S.coins);$('cps').textContent=fmt(cps());$('tp').textContent=fmt(tapPow());
+}
+function renderStage(){
+  const t=$('tap'),q=S.queue[0];
+  if(q){const e=EGGS[q.e],cr=Math.min(3,Math.floor((1-q.hp/e.hp)*4));
+    t.innerHTML=eggSvg(e,cr);t.classList.remove('coinmode');t.setAttribute('aria-label',`Tap the ${e.name} to hatch it. ${q.hp} taps left`);
+    $('ht').textContent=q.hp===e.hp?`Tap the ${e.name.toLowerCase()} to hatch it!`:`${q.hp} more tap${q.hp==1?'':'s'}!`;
+    $('prog').hidden=false;$('prog').firstChild.style.width=(100*(1-q.hp/e.hp))+'%';
+  }else{t.innerHTML=coinSvg('');t.classList.add('coinmode');t.setAttribute('aria-label','Tap the coin to earn coins');
+    $('ht').textContent=S.coins>=EGGS[0].price?'You have enough for an egg! Visit the egg shop below.':'Tap the bamboo coin!';$('prog').hidden=true}
+  $('queue').innerHTML=S.queue.length>1?S.queue.slice(1).map(x=>eggSvg(EGGS[x.e])).join('')+`<span>next</span>`:'';
+}
+const SPOTS=[[7,8],[19,2],[31,10],[69,10],[81,2],[93,8],[13,40],[87,40]];
+function renderPets(){
+  const list=P.filter(a=>S.owned[a.id]).sort((a,b)=>b.r-a.r||b.egg-a.egg).slice(0,8);
+  $('pets').innerHTML=list.map((a,i)=>`<div class="pet" style="left:${SPOTS[i][0]}%;bottom:${SPOTS[i][1]}%;animation-delay:${-i*.37}s">${sprite(a)}</div>`).join('');
+}
+function buildShop(){
+  $('shop').innerHTML=EGGS.map((e,i)=>`<article class="card"><div class="etop">${eggSvg(e)}<div><h3>${e.name}</h3><div class="price">${coinSvg()}${fmt(e.price)} coins</div></div></div>
+  <ul class="odds">${P.filter(a=>a.egg===i).map(a=>{const own=S.owned[a.id];return `<li class="${own?'':'unk'}">${sprite(a)}<span><b>${own?a.name:'Mystery panda'}</b><span class="rc" style="color:${RC[a.r]}">${R[a.r].n}</span></span><em>${R[a.r].p}%</em></li>`}).join('')}</ul>
+  <button class="buy" id="buy${i}" data-e="${i}"></button></article>`).join('');
+  $('ups').innerHTML=`<article class="card up">${coinSvg('')}<div><h3>Bigger taps</h3><p id="tapd"></p></div><button class="buy" id="uptap"></button></article>
+  <article class="card up">${eggSvg(EGGS[0],2)}<div><h3>Faster hatching</h3><p id="hatd"></p></div><button class="buy" id="uphat"></button></article>`;
+  updateShop();
+}
+function setBtn(b,cost,label){
+  const ok=S.coins>=cost;b.disabled=!ok;
+  b.textContent=ok?label:`Need ${fmt(cost-S.coins+.999)} more coins`;
+}
+function updateShop(){
+  EGGS.forEach((e,i)=>{const b=$('buy'+i);if(!b)return;
+    if(S.queue.length>=5){b.disabled=true;b.textContent='Your nest is full! Hatch first';return}
+    setBtn(b,e.price,`Buy for ${fmt(e.price)} coins`)});
+  $('tapd').textContent=`Each tap gives ${tapPow()} coin${tapPow()>1?'s':''}. Next: ${tapPow()+2}.`;
+  setBtn($('uptap'),tapCost(),`Upgrade for ${fmt(tapCost())}`);
+  const hb=$('uphat');
+  if(S.hatchL>=HMAX){hb.disabled=true;hb.textContent='All done, top speed!';$('hatd').textContent=`Each tap cracks eggs ${crackPow()} times as fast.`}
+  else{$('hatd').textContent=`Eggs crack ${crackPow()}× as fast. Next: ${crackPow()+1}×.`;setBtn(hb,hatchCost(),`Upgrade for ${fmt(hatchCost())}`)}
+}
+function renderBook(){
+  const n=P.filter(a=>S.owned[a.id]).length;
+  $('found').innerHTML=`<span>Found ${n} of ${P.length}</span><span class="meter"><i style="width:${n/P.length*100}%"></i></span>`;
+  $('book').innerHTML=EGGS.map((e,i)=>`<div class="shelf"><h3>${eggSvg(e)}${e.name} pandas</h3><div class="grid">${P.filter(a=>a.egg===i).map(a=>{const c=S.owned[a.id]||0;
+    return `<div class="slot ${c?'':'unk'}">${c>1?`<span class="cnt">×${c}</span>`:''}${sprite(a)}<b>${c?a.name:'???'}</b><span class="tag" style="background:${RC[a.r]}">${R[a.r].n}</span><small>${c?`+${INC[a.r]*c} coin${INC[a.r]*c>1?'s':''} a second`:'Not found yet'}</small></div>`}).join('')}</div></div>`).join('');
+}
+function renderAll(){renderTop();renderStage();renderPets();buildShop();renderBook();$('snd').innerHTML=sndIcon();$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',S.sound?'Sound on':'Sound off')}
+
+// actions
+function floatText(x,y,txt){
+  const st=$('stage'),r=st.getBoundingClientRect(),f=document.createElement('span');
+  f.className='float';f.textContent=txt;f.style.left=(x-r.left-14)+'px';f.style.top=(y-r.top-30)+'px';
+  st.appendChild(f);setTimeout(()=>f.remove(),950);
+}
+function roll(egg){
+  const pool=P.filter(a=>a.egg===egg);let t=Math.random()*100;
+  for(const a of pool){t-=R[a.r].p;if(t<0)return a}
+  return pool[0];
+}
+function onTap(ev){
+  const t=$('tap');
+  S.coins+=tapPow();
+  let x=ev.clientX,y=ev.clientY;
+  if(!x&&!y){const r=t.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/3}
+  floatText(x+(Math.random()*30-15),y,'+'+fmt(tapPow()));
+  t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');
+  const q=S.queue[0];
+  if(q){q.hp=Math.max(0,q.hp-crackPow());tone(300+Math.random()*120,.07,'square',.06);
+    if(q.hp<=0){S.queue.shift();const a=roll(q.e);const isNew=!S.owned[a.id];S.owned[a.id]=(S.owned[a.id]||0)+1;
+      renderStage();renderPets();buildShop();renderBook();reveal(a,isNew);save()}
+    else renderStage();
+  }else{tone(660+Math.random()*200,.08);if(S.coins-tapPow()<EGGS[0].price&&S.coins>=EGGS[0].price)renderStage()}
+  renderTop();updateShop();
+}
+function buyEgg(i){
+  const e=EGGS[i];if(S.coins<e.price||S.queue.length>=5)return;
+  S.coins-=e.price;S.queue.push({e:i,hp:e.hp});tone(523,.1);tone(784,.16,'triangle',.12,.1);
+  renderTop();renderStage();updateShop();save();
+  $('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  $('tap').focus({preventScroll:true});
+}
+let lastFocus;
+function reveal(a,isNew){
+  const notes=[262,330,392,523,659,784];notes.slice(0,2+a.r).forEach((f,i)=>tone(f,.22,'triangle',.13,i*.11));
+  $('pbox').innerHTML=`<div class="rays" style="--rc:${RC[a.r]}"></div><div class="big">${sprite(a)}</div>
+   <span class="tag" style="background:${RC[a.r]}">${R[a.r].n}</span><h2 id="pn">${isNew?'New! ':''}${a.name}</h2>
+   <p>${isNew?'Added to your panda book.':`You now have ${S.owned[a.id]} of these.`} This panda earns <b>${INC[a.r]} coin${INC[a.r]>1?'s':''}</b> every second.</p>
+   <button class="buy" id="yay">Yay!</button>`;
+  $('pop').classList.add('on');lastFocus=$('tap');$('yay').focus();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const cols=[...RB,'#fff'];for(let i=0;i<14+a.r*14;i++){const c=document.createElement('i');c.className='conf';
+      c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=1.4+Math.random()+'s';
+      document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+}
+function closePop(){$('pop').classList.remove('on');lastFocus?.focus({preventScroll:true})}
+
+let armed=0;
+function start(d){
+  try{S=d&&d.s?d.s:JSON.parse(localStorage.getItem('pandaHatchery1')||'null')}catch(e){S=null}
+  S=Object.assign(fresh(),S||{});
+  renderAll();
+  window.claude?.hot?.snapshot?.(()=>({s:S}));
+  $('tap').addEventListener('click',onTap);
+  $('shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(b)buyEgg(+b.dataset.e)});
+  $('ups').addEventListener('click',e=>{
+    if(e.target.id==='uptap'&&S.coins>=tapCost()){S.coins-=tapCost();S.tapL++;tone(880,.12)}
+    else if(e.target.id==='uphat'&&S.hatchL<HMAX&&S.coins>=hatchCost()){S.coins-=hatchCost();S.hatchL++;tone(880,.12)}
+    else return;
+    renderTop();updateShop();save()});
+  $('snd').addEventListener('click',()=>{S.sound=!S.sound;renderAll();save()});
+  $('pop').addEventListener('click',e=>{if(e.target.id==='yay'||e.target.id==='pop')closePop()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').classList.contains('on'))closePop()});
+  $('reset').addEventListener('click',()=>{const b=$('reset');
+    if(!armed){armed=1;b.textContent='Tap again to erase all pandas';setTimeout(()=>{armed=0;b.textContent='Start over'},4000);return}
+    armed=0;b.textContent='Start over';const snd=S.sound;S=fresh();S.sound=snd;renderAll();save()});
+  let last=performance.now(),n=0;
+  setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;const c=cps();
+    if(c){S.coins+=c*dt;renderTop();updateShop()}
+    if(++n%15===0)save()},200);
+  addEventListener('pagehide',save);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
