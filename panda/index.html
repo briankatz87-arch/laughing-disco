@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panda egg hatchery</title>
-<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children.">
+<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,6 +80,12 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .etop{display:flex;gap:12px;align-items:center}
 .etop svg{width:76px;height:84px;flex:none}
 .etop h3{font-size:24px}
+.ew{position:relative;flex:none;display:block}
+.ew .lk{position:absolute;right:-6px;bottom:-2px;width:38px;height:38px}
+.locked .ew>svg:first-child{filter:saturate(.35) brightness(.85)}
+.locked .price{font-size:17px;white-space:nowrap}
+.lockmsg{margin:2px 0 0;font-size:15px;color:var(--soft);line-height:1.25}
+.newtag{display:inline-block;background:var(--r3);color:#fff;border-radius:999px;font-size:13px;font-weight:600;padding:0 9px;margin-left:6px;vertical-align:middle}
 .price{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;margin-top:4px}
 .price .coin{width:26px;height:26px}
 .odds{list-style:none;margin:0;padding:0;display:grid;gap:4px}
@@ -90,6 +96,7 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .rc{font-size:13px;font-weight:600}
 .unk svg{filter:brightness(0);opacity:.4}
 .buy{min-height:54px;border:3px solid var(--line);border-radius:16px;background:var(--acc);font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--line);margin-top:auto;padding:6px 10px;line-height:1.2}
+.buy.unl{background:#8fd3ff}
 .buy:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .buy:disabled{background:var(--card2);color:var(--soft);cursor:default;font-size:16px}
 #ups{margin-top:16px}
@@ -106,8 +113,10 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 #found .meter{width:min(240px,50vw);height:16px;border-radius:9px;background:rgba(255,255,255,.3);border:2px solid #fff;overflow:hidden}
 #found .meter i{display:block;height:100%;background:var(--acc)}
 .shelf{margin-bottom:22px}
-.shelf h3{color:#fff;font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.shelf h3{color:#fff;font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .shelf h3 svg{width:28px;height:32px}
+.shelf h3 .lt{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:600;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 12px 2px 4px}
+.shelf h3 .lt svg{width:24px;height:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:12px}
 .slot{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 10px 12px;text-align:center;box-shadow:0 5px 0 var(--line);position:relative}
 .slot svg{width:min(110px,100%);display:block;margin:0 auto}
@@ -115,7 +124,6 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .slot small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
 .tag{display:inline-block;color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin-top:4px}
 .cnt{position:absolute;top:8px;right:8px;background:var(--acc);border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;padding:0 8px;color:#2d2240}
-foot{display:block}
 #foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:#fff;margin-top:12px;font-size:15px}
 #foot p{margin:0;max-width:40em}
 #reset{min-height:44px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;padding:6px 16px;font-weight:600}
@@ -128,6 +136,7 @@ foot{display:block}
 @keyframes spin{to{transform:rotate(1turn)}}
 .box>*{position:relative}.box>.rays{position:absolute}
 .box .big{width:min(240px,64vw);margin:0 auto;display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.box .big svg{display:block;width:100%}
 @keyframes pop{from{transform:scale(.2)}}
 .box h2{font-size:clamp(32px,8vw,44px);margin-top:6px}
 .box .tag{font-size:18px;padding:3px 16px}
@@ -183,7 +192,7 @@ foot{display:block}
 
 <section class="band" id="shopband">
   <div class="wrap">
-    <div class="head"><h2>Egg shop</h2><p>Bigger eggs cost more coins but hide rarer pandas. Each panda you hatch earns coins for you, even when you stop tapping.</p></div>
+    <div class="head"><h2>Egg shop</h2><p>Bigger eggs cost more coins but hide rarer pandas. Each panda you hatch earns coins for you, even when you stop tapping. Save up to unlock 4 special eggs, whose pandas earn even more!</p></div>
     <div id="shop"></div>
     <div id="ups"></div>
   </div>
@@ -211,11 +220,16 @@ const O='#2d2240';
 const R=[{n:'Common',p:50},{n:'Uncommon',p:28},{n:'Rare',p:14},{n:'Epic',p:6},{n:'Legendary',p:2}];
 const RC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)','var(--r4)'];
 const INC=[1,3,8,25,80];
+// m: how much more each panda from this egg earns. unlock: coins to unlock the egg first.
 const EGGS=[
- {name:'Bamboo egg',price:25,hp:10,c:'#fff3d1',p:'#8fd46a',kind:'spots'},
- {name:'Forest egg',price:150,hp:16,c:'#a3e07a',p:'#2f8a3c',kind:'zig'},
- {name:'Snowy egg',price:800,hp:24,c:'#dff4ff',p:'#7cc6f2',kind:'flakes'},
- {name:'Rainbow egg',price:4000,hp:34,c:'#c9a6ff',p:'#ffd23f',kind:'stars'}];
+ {name:'Bamboo egg',price:25,hp:10,c:'#fff3d1',p:'#8fd46a',kind:'spots',m:1},
+ {name:'Forest egg',price:150,hp:16,c:'#a3e07a',p:'#2f8a3c',kind:'zig',m:1},
+ {name:'Snowy egg',price:800,hp:24,c:'#dff4ff',p:'#7cc6f2',kind:'flakes',m:1},
+ {name:'Rainbow egg',price:4000,hp:34,c:'#c9a6ff',p:'#ffd23f',kind:'stars',m:1},
+ {name:'Ocean egg',price:8000,unlock:10000,hp:44,c:'#c4ecff',p:'#2a8fd0',kind:'waves',m:4},
+ {name:'Volcano egg',price:30000,unlock:40000,hp:56,c:'#5b4150',p:'#ff7a2a',kind:'lava',m:10},
+ {name:'Candy egg',price:100000,unlock:150000,hp:70,c:'#ffe1f0',p:'#ff5d9e',kind:'candy',m:25},
+ {name:'Galaxy egg',price:350000,unlock:500000,hp:90,c:'#2c2468',p:'#ffe27a',kind:'galaxy',m:60}];
 // c body/face, d dark parts, x extras
 const P=[
  ['Classic panda',0,{c:'#fbfbf7',d:'#2f2c3a'}],
@@ -237,24 +251,48 @@ const P=[
  ['Star panda',3,{c:'#fbfbf7',d:'#2f2c3a',x:['star']}],
  ['Cloud panda',3,{c:'#ffffff',d:'#7d8fd8',x:['wings']}],
  ['Unicorn panda',3,{c:'#fff7fd',d:'#a061d8',x:['horn','mane']}],
- ['Rainbow panda',3,{c:'#fffdf5',d:'rainbow',x:['crown','sparkle','mane']}]
+ ['Rainbow panda',3,{c:'#fffdf5',d:'rainbow',x:['crown','sparkle','mane']}],
+ ['Sailor panda',4,{c:'#fbfbf7',d:'#2f2c3a',x:['sailor']}],
+ ['Seashell panda',4,{c:'#fff4ea',d:'#3b5a8c',x:['shell']}],
+ ['Diver panda',4,{c:'#fbfbf7',d:'#2f2c3a',x:['goggles','bubbles']}],
+ ['Mermaid panda',4,{c:'#e6fbff',d:'#1f8f9e',x:['fishtail','shell']}],
+ ['Pearl panda',4,{c:'#fffdfa',d:'#7aa3d8',x:['pearls','crown']}],
+ ['Rocky panda',5,{c:'#d6d2cc',d:'#4d4650'}],
+ ['Ember panda',5,{c:'#fbf3ea',d:'#c0441e',x:['flame']}],
+ ['Lava panda',5,{c:'#ffe0c2',d:'#e2541b',x:['flame','sparkle']}],
+ ['Dragon panda',5,{c:'#fbfbf7',d:'#2a8a52',x:['dhorns','dwings']}],
+ ['Phoenix panda',5,{c:'#fff3d6',d:'#ff6a2a',x:['flame','dwings']}],
+ ['Cupcake panda',6,{c:'#fbfbf7',d:'#8a4f2e',x:['cupcake']}],
+ ['Lollipop panda',6,{c:'#fff1f7',d:'#e0559a',x:['lolly']}],
+ ['Gummy panda',6,{c:'#b9f5a0',d:'#3fae3a'}],
+ ['Ice cream panda',6,{c:'#fff8ec',d:'#8a5a3c',x:['icecream']}],
+ ['Sugar star panda',6,{c:'#fff1fb',d:'candy',x:['lolly','crown']}],
+ ['Moon panda',7,{c:'#f4f2ff',d:'#3a3a6e',x:['moon']}],
+ ['Alien panda',7,{c:'#c9f7a8',d:'#5a3fae',x:['antennae']}],
+ ['Astronaut panda',7,{c:'#fbfbf7',d:'#2f2c3a',x:['helmet']}],
+ ['Comet panda',7,{c:'#eef4ff',d:'#3a5ad8',x:['comet']}],
+ ['Galaxy panda',7,{c:'#f6f0ff',d:'galaxy',x:['crown','moon']}]
 ].map(([name,egg,s],i)=>({id:i,name,egg,r:i%5,...s,x:s.x||[]}));
+const inc=a=>INC[a.r]*EGGS[a.egg].m;
 
 const star5=(cx,cy,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'Z'};
 const star4=(cx,cy,r)=>`M${cx} ${cy-r}Q${cx} ${cy} ${cx+r} ${cy}Q${cx} ${cy} ${cx} ${cy+r}Q${cx} ${cy} ${cx-r} ${cy}Q${cx} ${cy} ${cx} ${cy-r}Z`;
 const mir=s=>s+`<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
 const RB=['#ff5d73','#ff9f1c','#ffd23f','#4cc96b','#3aa6ff','#9b5cff'];
+const PAL={rainbow:RB,candy:['#ff5d9e','#ff9ad5','#3ad0ff','#ffb000','#a061d8','#3fbf8a'],galaxy:['#6b4cff','#ff5dc8','#2fb8f0','#9b5cff','#4b3bb8','#2b2470']};
 
 function sprite(a){
-  const h=k=>a.x.includes(k), c=a.c, rb=a.d==='rainbow';
-  const d=i=>rb?RB[i%6]:a.d;
+  const h=k=>a.x.includes(k), c=a.c, pal=PAL[a.d];
+  const d=i=>pal?pal[i%6]:a.d;
   let s=`<ellipse cx="50" cy="95" rx="26" ry="4" fill="#000" opacity=".15"/>`;
   // back layer
-  if(h('mane')){const cs=rb?RB:['#ff9ad5','#ffd23f','#8fe3ff','#c9a6ff','#ff9ad5','#9be89b'];
+  if(h('mane')){const cs=pal||['#ff9ad5','#ffd23f','#8fe3ff','#c9a6ff','#ff9ad5','#9be89b'];
     const pts=[[64,18],[73,24],[78,33],[80,43],[79,53],[76,62]];
     s+=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${O}"/>`).join('')+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7.2" fill="${cs[i]}"/>`).join('')}
   if(h('wings'))s+=mir(`<path class="o" d="M30 70 C10 66 4 52 10 46 C14 54 20 54 22 50 C24 58 30 58 32 56Z" fill="#fff"/>`);
+  if(h('dwings'))s+=mir(`<path class="o" d="M32 68 L6 50 L11 60 L3 63 L13 69 L7 76 L30 77Z" fill="${d(0)}"/><path d="M28 68 L11 58 M28 72 L12 69" stroke="${O}" stroke-width="1.4" opacity=".5"/>`);
   if(h('tail'))s+=`<g transform="rotate(30 78 72)"><ellipse class="o" cx="78" cy="72" rx="9" ry="19" fill="${c}"/><path d="M70 64 H86 M69.5 74 H86.5" stroke="${a.d}" stroke-width="4"/></g>`;
+  if(h('fishtail'))s+=`<path class="o" d="M60 86 Q76 88 82 78 Q86 70 96 68 Q92 78 97 88 Q88 84 82 88 Q74 94 58 92Z" fill="${d(0)}"/><path d="M84 76 Q88 78 92 72 M86 84 Q90 84 93 86" fill="none" stroke="${O}" stroke-width="1.4" opacity=".5"/>`;
   if(h('crystal'))s+=`<path class="o" d="M14 70 L20 52 L26 70Z M76 72 L82 50 L88 72Z" fill="#a8e4ff" opacity=".9"/>`;
   // body
   s+=`<ellipse class="o" cx="50" cy="75" rx="21" ry="17" fill="${a.red?a.d:c}"/>`;
@@ -262,8 +300,11 @@ function sprite(a){
   s+=`<ellipse cx="50" cy="75" rx="21" ry="17" fill="url(#sh)"/>`;
   s+=mir(`<ellipse class="o" cx="31" cy="74" rx="6" ry="9" transform="rotate(25 31 74)" fill="${d(5)}"/><ellipse class="o" cx="40" cy="90" rx="8" ry="5" fill="${d(2)}"/>`);
   if(h('scarf'))s+=`<path class="o" d="M30 62 Q50 72 70 62 L71 69 Q50 79 29 69Z" fill="#ff5d73"/><path class="o" d="M58 70 L62 86 L54 86 L52 72Z" fill="#ff5d73"/>`;
+  if(h('sailor'))s+=`<path class="o" d="M34 64 L50 78 L66 64 L61 62 L50 71 L39 62Z" fill="#2a8fd0"/><path class="o" d="M46 74 L50 82 L54 74Z" fill="#ff5d73"/>`;
+  if(h('pearls'))s+=[32,38,44,50,56,62,68].map(x=>`<circle cx="${x}" cy="${(65+7*(1-((x-50)/18)**2)).toFixed(1)}" r="3.2" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
   if(h('bag'))s+=`<path d="M32 64 L66 88" stroke="#8a5a2c" stroke-width="4"/><rect class="o" x="60" y="80" width="14" height="11" rx="3" fill="#c98a4b"/>`;
   if(h('bamboo'))s+=`<g transform="rotate(-20 70 76)"><rect class="o" x="66" y="56" width="8" height="36" rx="3" fill="#7ccf4d"/><path d="M66 68 H74 M66 80 H74" stroke="${O}" stroke-width="2"/></g>`;
+  if(h('lolly'))s+=`<path d="M72 90 L80 60" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/><path d="M72 90 L80 60" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle class="o" cx="81" cy="54" r="10" fill="#ff5d9e"/><path d="M81 54 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 -3 -3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
   // ears
   if(a.red)s+=mir(`<path class="o" d="M28 36 L27 13 L46 24Z" fill="${c}"/><path d="M31 31 L31 19 L41 25Z" fill="#fff"/>`);
   else s+=`<circle class="o" cx="30" cy="25" r="10" fill="${d(0)}"/><circle class="o" cx="70" cy="25" r="10" fill="${d(1)}"/>`;
@@ -277,6 +318,7 @@ function sprite(a){
   // eyes
   if(h('sleepy'))s+=`<path d="M36 47 Q40 51 44 47 M56 47 Q60 51 64 47" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text x="70" y="22" font-size="11" font-weight="700" fill="${O}" font-family="Fredoka,sans-serif">z</text><text x="78" y="13" font-size="8" font-weight="700" fill="${O}" font-family="Fredoka,sans-serif">z</text>`;
   else{const ec=a.red?O:'#1a1424';for(const x of[41,59])s+=`<ellipse cx="${x}" cy="46" rx="4" ry="5" fill="${ec}"/><circle cx="${x-1.3}" cy="44" r="1.6" fill="#fff"/><circle cx="${x+1.2}" cy="48" r=".8" fill="#fff"/>`}
+  if(h('goggles'))s+=`<path d="M25 44 H75" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M25 44 H75" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/><circle class="o" cx="40" cy="46" r="9" fill="#8fd3ff" fill-opacity=".45"/><circle class="o" cx="60" cy="46" r="9" fill="#8fd3ff" fill-opacity=".45"/><path d="M75 54 V22" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M75 54 V22" stroke="#ff9f1c" stroke-width="3.6" stroke-linecap="round"/>`;
   // nose, mouth, blush
   s+=`<ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="${O}"/><path d="M45.5 57 Q47.7 60 50 57 Q52.3 60 54.5 57" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`;
   s+=`<ellipse cx="32" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/><ellipse cx="68" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/>`;
@@ -284,6 +326,7 @@ function sprite(a){
   if(h('muffs'))s+=`<path d="M27 38 Q50 6 73 38" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M27 38 Q50 6 73 38" fill="none" stroke="#ff5d73" stroke-width="3.6" stroke-linecap="round"/><circle class="o" cx="26" cy="40" r="8" fill="#fff"/><circle class="o" cx="74" cy="40" r="8" fill="#fff"/>`;
   if(h('nightcap'))s+=`<path class="o" d="M30 28 Q48 4 72 26 Q78 10 90 20" fill="#7d8fd8"/><path class="o" d="M28 30 Q50 18 72 28 L72 32 Q50 24 28 34Z" fill="#fff"/><circle class="o" cx="90" cy="21" r="5" fill="#fff"/>`;
   if(h('chef'))s+=`<path class="o" d="M34 26 C24 22 26 6 38 10 C40 0 60 0 62 10 C74 6 76 22 66 26Z" fill="#fff"/><rect class="o" x="35" y="23" width="30" height="8" rx="2" fill="#fff"/>`;
+  if(h('sailor'))s+=`<path class="o" d="M36 25 C36 12 64 12 64 25Z" fill="#fff"/><path class="o" d="M31 26 Q50 18 69 26 L67 32 Q50 25 33 32Z" fill="#fff"/><path d="M37 22 Q50 16 63 22" fill="none" stroke="#2a8fd0" stroke-width="3"/>`;
   if(h('crown'))s+=`<path class="o" d="M37 23 L36 9 L43 15 L50 5 L57 15 L64 9 L63 23Z" fill="#ffd23f"/><circle cx="50" cy="18" r="2.4" fill="#ff5d73"/><circle cx="42" cy="19" r="1.6" fill="#3aa6ff"/><circle cx="58" cy="19" r="1.6" fill="#3aa6ff"/>`;
   if(h('leaf'))s+=`<path class="o" d="M50 22 C46 8 56 2 66 4 C64 14 58 20 50 22Z" fill="#6fcf4f"/><path d="M50 22 Q56 12 64 6" fill="none" stroke="#2f8a3c" stroke-width="1.6"/>`;
   if(h('mushroom'))s+=`<rect class="o" x="45" y="14" width="10" height="10" rx="3" fill="#fff4e0"/><path class="o" d="M30 17 C30 0 70 0 70 17Z" fill="#ff5d5d"/><circle cx="42" cy="10" r="3" fill="#fff"/><circle cx="56" cy="8" r="2.4" fill="#fff"/><circle cx="62" cy="14" r="2" fill="#fff"/>`;
@@ -292,7 +335,17 @@ function sprite(a){
   if(h('horn'))s+=`<path class="o" d="M45 22 L50 1 L55 22Z" fill="#ffd23f"/><path d="M46.5 16 L53 13 M47.6 10 L52 8" stroke="${O}" stroke-width="1.5"/>`;
   if(h('star'))s+=`<path class="o" d="${star5(50,30,7)}" fill="#ffd23f"/>`;
   if(h('flake'))s+=`<g stroke="#3aa6ff" stroke-width="2.4" stroke-linecap="round"><path d="M50 22 V38 M43 26 L57 34 M57 26 L43 34"/></g>`;
-  if(a.r>=3||h('sparkle'))s+=[[12,30,6],[88,38,5],[16,58,4],[86,10,4]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
+  if(h('shell'))s+=`<path class="o" d="M56 28 Q60 12 72 14 Q80 18 76 30Z" fill="#ffb3c7"/><path d="M58 27 Q64 20 70 16 M64 29 Q68 22 74 19" fill="none" stroke="${O}" stroke-width="1.4"/>`;
+  if(h('flame'))s+=`<path class="o" d="M50 23 C36 20 38 7 45 1 C45 9 50 10 50 3 C62 7 64 19 50 23Z" fill="#ff7a2a"/><path d="M50 21 C44 19 45 13 47 10 C49 14 52 14 52 11 C56 14 55 19 50 21Z" fill="#ffd23f"/>`;
+  if(h('dhorns'))s+=mir(`<path class="o" d="M37 23 Q30 14 33 4 Q38 15 45 20Z" fill="#ffe27a"/>`);
+  if(h('cupcake'))s+=`<path class="o" d="M38 26 L36 15 H64 L62 26Z" fill="#8fd3ff"/><path d="M43 16 L44 25 M50 16 V25 M57 16 L56 25" stroke="${O}" stroke-width="1.4"/><path class="o" d="M33 16 C28 7 40 3 50 5 C60 3 72 7 67 16Z" fill="#ff9ad5"/><circle class="o" cx="50" cy="4" r="3.6" fill="#ff3b5c"/><path d="M40 10 L43 9 M55 11 L58 12 M47 13 L49 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(h('icecream'))s+=`<path class="o" d="M39 18 L50 1 L61 18Z" fill="#e8b46a"/><path d="M44 10 L56 16 M47 6 L58 13 M56 10 L44 16" stroke="#b07a3a" stroke-width="1.4"/><path class="o" d="M33 26 C32 12 68 12 67 26 Q58 30 50 25 Q42 30 33 26Z" fill="#ffc2dc"/><path d="M40 20 L42 18 M56 18 L58 20 M48 17 L50 16" stroke="#7a4f2e" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(h('moon'))s+=`<path class="o" d="M17 3 A11 11 0 1 0 28 22 A8.5 8.5 0 1 1 17 3Z" fill="#ffe27a"/>`;
+  if(h('antennae'))s+=`<path d="M41 22 Q37 12 30 8 M59 22 Q63 12 70 8" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><circle class="o" cx="30" cy="8" r="4.4" fill="#ff5dc8"/><circle class="o" cx="70" cy="8" r="4.4" fill="#ff5dc8"/>`;
+  if(h('comet'))s+=`<path d="M70 14 L95 3" stroke="#8fd3ff" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M71 16 L90 13" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".8"/><path class="o" d="${star5(68,15,8)}" fill="#ffe27a"/>`;
+  if(h('bubbles'))s+=[[86,40,4.4],[90,28,3.2],[85,17,2.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#dff4ff" stroke="${O}" stroke-width="1.3"/>`).join('');
+  if((a.r>=3||h('sparkle'))&&!h('comet')&&!h('helmet'))s+=[[12,30,6],[88,38,5],[16,58,4],[86,10,4]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
+  if(h('helmet'))s+=`<ellipse class="o" cx="50" cy="77" rx="24" ry="5" fill="#d6d2cc"/><circle cx="50" cy="42" r="37" fill="#bfeaff" fill-opacity=".28" stroke="${O}" stroke-width="2.4"/><path d="M26 30 Q32 16 44 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${a.name}">${s}</svg>`;
 }
 
@@ -304,22 +357,28 @@ function eggSvg(e,crack=0){
   if(e.kind=='zig')p=`<path d="M0 54 L12 44 L24 54 L36 44 L48 54 L60 44 L72 54 L84 44 L100 56 V68 L84 58 L72 68 L60 58 L48 68 L36 58 L24 68 L12 58 L0 68Z" fill="${e.p}"/><path d="M50 14 C44 22 48 30 50 32 C52 30 56 22 50 14Z" fill="${e.p}"/>`;
   if(e.kind=='flakes')p=[[36,34,7],[64,48,9],[40,70,8],[66,80,5],[54,20,4]].map(([x,y,r])=>`<path d="M${x} ${y-r}V${y+r}M${x-r*.87} ${y-r/2}L${x+r*.87} ${y+r/2}M${x+r*.87} ${y-r/2}L${x-r*.87} ${y+r/2}" stroke="${e.p}" stroke-width="3" stroke-linecap="round"/>`).join('');
   if(e.kind=='stars')p=RB.map((col,i)=>`<rect x="0" y="${58+i*5}" width="100" height="5" fill="${col}" opacity=".85"/>`).join('')+[[36,32,7],[62,42,9],[52,18,4]].map(([x,y,r])=>`<path d="${star5(x,y,r)}" fill="${e.p}"/>`).join('');
+  if(e.kind=='waves')p=[[52,e.p],[70,'#5fc0f5'],[86,e.p]].map(([y,f])=>`<path d="M0 ${y} Q12.5 ${y-8} 25 ${y} T50 ${y} T75 ${y} T100 ${y} V100 H0Z" fill="${f}"/>`).join('')+[[38,30,5],[56,20,3.4],[62,36,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${e.p}" stroke-width="2.6"/>`).join('');
+  if(e.kind=='lava')p=`<path d="M0 0 H100 V30 Q92 30 90 40 Q88 48 84 40 Q80 26 70 30 Q64 34 62 50 Q60 58 56 48 Q52 30 44 32 Q38 34 36 44 Q34 50 30 42 Q26 30 18 32 Q10 34 8 46 Q6 52 4 40 Q2 30 0 30Z" fill="${e.p}"/><path d="M0 0 H100 V18 Q80 26 60 16 Q40 26 20 16 Q10 22 0 18Z" fill="#ffd23f"/>`+[[30,74,5],[64,72,7],[48,88,4],[22,58,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${e.p}"/>`).join('');
+  if(e.kind=='candy')p=[-60,-36,-12,12,36,60,84].map(x=>`<path d="M${x} 100 L${x+40} 0 H${x+52} L${x+12} 100Z" fill="${e.p}"/>`).join('')+[[34,30,'#3ad0ff'],[60,52,'#ffd23f'],[40,72,'#3fbf8a'],[66,80,'#3ad0ff'],[52,18,'#ffd23f']].map(([x,y,f])=>`<rect x="${x-4}" y="${y-1.6}" width="8" height="3.2" rx="1.6" fill="${f}" transform="rotate(35 ${x} ${y})"/>`).join('');
+  if(e.kind=='galaxy')p=`<ellipse cx="50" cy="58" rx="44" ry="13" transform="rotate(-18 50 58)" fill="#7b5cff" opacity=".75"/><ellipse cx="50" cy="58" rx="26" ry="6" transform="rotate(-18 50 58)" fill="#ff9ad5" opacity=".7"/>`+[[34,30,6],[64,36,4],[52,18,3.5],[30,78,4],[70,78,5]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="${e.p}"/>`).join('')+[[44,44],[72,56],[24,60],[58,86],[40,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('');
   const cr=['M50 7 L45 24 L54 32 L47 44','M47 44 L39 52 L45 60 M54 32 L67 38 L62 48','M15 64 L28 58 L34 66 L44 60 L56 68 L66 60 L76 66 L85 62'].slice(0,crack).map(d=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ec${k}"><path d="${EP}"/></clipPath></defs><ellipse cx="50" cy="97" rx="28" ry="3.5" fill="#000" opacity=".15"/><g clip-path="url(#ec${k})"><path d="${EP}" fill="${e.c}"/>${p}<path d="${EP}" fill="url(#sh)"/></g>${cr}<path d="${EP}" fill="none" class="o" stroke-width="3"/></svg>`;
 }
 const coinSvg=(cls='coin')=>`<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><circle class="o" cx="20" cy="20" r="17" fill="#ffcf33"/><circle cx="20" cy="20" r="12" fill="none" stroke="#e0a100" stroke-width="2"/><g transform="rotate(-25 20 20)"><rect x="17" y="9" width="6" height="22" rx="2" fill="#7ccf4d" stroke="#2f6b2a" stroke-width="1.4"/><path d="M17 16H23M17 24H23" stroke="#2f6b2a" stroke-width="1.4"/></g><path d="M9 13 Q12 8 17 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></svg>`;
+const lockSvg=()=>`<svg class="lk" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 19 V13 a8 8 0 0 1 16 0 V19" fill="none" stroke="${O}" stroke-width="7.4" stroke-linecap="round"/><path d="M12 19 V13 a8 8 0 0 1 16 0 V19" fill="none" stroke="#c9ced9" stroke-width="3.4" stroke-linecap="round"/><rect class="o" x="6" y="17" width="28" height="20" rx="5" fill="#ffcf33"/><circle cx="20" cy="25" r="3" fill="${O}"/><path d="M20 26 V31" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en-US'):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'K':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M'};
 const $=id=>document.getElementById(id);
 
 // state
 let S;
-const fresh=()=>({coins:0,tapL:0,hatchL:0,owned:{},queue:[],sound:true});
+const fresh=()=>({coins:0,tapL:0,hatchL:0,owned:{},queue:[],unlocked:[],sound:true});
 const tapPow=()=>1+S.tapL*2;
 const crackPow=()=>1+S.hatchL;
 const tapCost=()=>Math.round(15*1.8**S.tapL);
 const hatchCost=()=>Math.round(60*2.4**S.hatchL);
 const HMAX=6;
-const cps=()=>P.reduce((t,a)=>t+(S.owned[a.id]||0)*INC[a.r],0);
+const locked=i=>!!EGGS[i].unlock&&!S.unlocked.includes(i);
+const cps=()=>P.reduce((t,a)=>t+(S.owned[a.id]||0)*inc(a),0);
 const save=()=>{try{localStorage.setItem('pandaHatchery1',JSON.stringify(S))}catch(e){}};
 
 // sound
@@ -350,9 +409,12 @@ function renderPets(){
   $('pets').innerHTML=list.map((a,i)=>`<div class="pet" style="left:${SPOTS[i][0]}%;bottom:${SPOTS[i][1]}%;animation-delay:${-i*.37}s">${sprite(a)}</div>`).join('');
 }
 function buildShop(){
-  $('shop').innerHTML=EGGS.map((e,i)=>`<article class="card"><div class="etop">${eggSvg(e)}<div><h3>${e.name}</h3><div class="price">${coinSvg()}${fmt(e.price)} coins</div></div></div>
+  $('shop').innerHTML=EGGS.map((e,i)=>{const lk=locked(i);
+  return `<article class="card${lk?' locked':''}"><div class="etop"><span class="ew">${eggSvg(e)}${lk?lockSvg():''}</span><div><h3>${e.name}${e.unlock&&!lk?'<span class="newtag">Special</span>':''}</h3>
+  ${lk?`<div class="price">${coinSvg()}${fmt(e.unlock)} to unlock</div><p class="lockmsg">Then ${fmt(e.price)} coins for each egg. Pandas earn ${e.m}× more!</p>`
+     :`<div class="price">${coinSvg()}${fmt(e.price)} coins</div>${e.m>1?`<p class="lockmsg">Pandas earn ${e.m}× more!</p>`:''}`}</div></div>
   <ul class="odds">${P.filter(a=>a.egg===i).map(a=>{const own=S.owned[a.id];return `<li class="${own?'':'unk'}">${sprite(a)}<span><b>${own?a.name:'Mystery panda'}</b><span class="rc" style="color:${RC[a.r]}">${R[a.r].n}</span></span><em>${R[a.r].p}%</em></li>`}).join('')}</ul>
-  <button class="buy" id="buy${i}" data-e="${i}"></button></article>`).join('');
+  <button class="buy${lk?' unl':''}" id="buy${i}" data-e="${i}"${lk?' data-lock="1"':''}></button></article>`}).join('');
   $('ups').innerHTML=`<article class="card up">${coinSvg('')}<div><h3>Bigger taps</h3><p id="tapd"></p></div><button class="buy" id="uptap"></button></article>
   <article class="card up">${eggSvg(EGGS[0],2)}<div><h3>Faster hatching</h3><p id="hatd"></p></div><button class="buy" id="uphat"></button></article>`;
   updateShop();
@@ -363,6 +425,7 @@ function setBtn(b,cost,label){
 }
 function updateShop(){
   EGGS.forEach((e,i)=>{const b=$('buy'+i);if(!b)return;
+    if(locked(i)){setBtn(b,e.unlock,`Unlock for ${fmt(e.unlock)} coins`);return}
     if(S.queue.length>=5){b.disabled=true;b.textContent='Your nest is full! Hatch first';return}
     setBtn(b,e.price,`Buy for ${fmt(e.price)} coins`)});
   $('tapd').textContent=`Each tap gives ${tapPow()} coin${tapPow()>1?'s':''}. Next: ${tapPow()+2}.`;
@@ -374,8 +437,8 @@ function updateShop(){
 function renderBook(){
   const n=P.filter(a=>S.owned[a.id]).length;
   $('found').innerHTML=`<span>Found ${n} of ${P.length}</span><span class="meter"><i style="width:${n/P.length*100}%"></i></span>`;
-  $('book').innerHTML=EGGS.map((e,i)=>`<div class="shelf"><h3>${eggSvg(e)}${e.name} pandas</h3><div class="grid">${P.filter(a=>a.egg===i).map(a=>{const c=S.owned[a.id]||0;
-    return `<div class="slot ${c?'':'unk'}">${c>1?`<span class="cnt">×${c}</span>`:''}${sprite(a)}<b>${c?a.name:'???'}</b><span class="tag" style="background:${RC[a.r]}">${R[a.r].n}</span><small>${c?`+${INC[a.r]*c} coin${INC[a.r]*c>1?'s':''} a second`:'Not found yet'}</small></div>`}).join('')}</div></div>`).join('');
+  $('book').innerHTML=EGGS.map((e,i)=>`<div class="shelf"><h3>${eggSvg(e)}${e.name} pandas${locked(i)?`<span class="lt">${lockSvg()}Unlock in the egg shop</span>`:''}</h3><div class="grid">${P.filter(a=>a.egg===i).map(a=>{const c=S.owned[a.id]||0;
+    return `<div class="slot ${c?'':'unk'}">${c>1?`<span class="cnt">×${c}</span>`:''}${sprite(a)}<b>${c?a.name:'???'}</b><span class="tag" style="background:${RC[a.r]}">${R[a.r].n}</span><small>${c?`+${fmt(inc(a)*c)} coin${inc(a)*c>1?'s':''} a second`:'Not found yet'}</small></div>`}).join('')}</div></div>`).join('');
 }
 function renderAll(){renderTop();renderStage();renderPets();buildShop();renderBook();$('snd').innerHTML=sndIcon();$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',S.sound?'Sound on':'Sound off')}
 
@@ -406,24 +469,40 @@ function onTap(ev){
   renderTop();updateShop();
 }
 function buyEgg(i){
-  const e=EGGS[i];if(S.coins<e.price||S.queue.length>=5)return;
+  const e=EGGS[i];if(locked(i)||S.coins<e.price||S.queue.length>=5)return;
   S.coins-=e.price;S.queue.push({e:i,hp:e.hp});tone(523,.1);tone(784,.16,'triangle',.12,.1);
   renderTop();renderStage();updateShop();save();
   $('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   $('tap').focus({preventScroll:true});
 }
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=[...RB,'#fff'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=1.4+Math.random()+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+}
+function unlockEgg(i){
+  const e=EGGS[i];if(!locked(i)||S.coins<e.unlock)return;
+  S.coins-=e.unlock;S.unlocked.push(i);
+  [392,523,659,784,1047].forEach((f,k)=>tone(f,.2,'triangle',.13,k*.09));
+  renderTop();buildShop();renderBook();save();
+  $('pbox').innerHTML=`<div class="rays" style="--rc:${e.p}"></div><div class="big">${eggSvg(e)}</div>
+   <span class="tag" style="background:var(--r3)">Special egg</span><h2 id="pn">${e.name} unlocked!</h2>
+   <p>You can now buy ${e.name}s in the egg shop for <b>${fmt(e.price)} coins</b>. 5 new pandas are hiding inside, and they earn ${e.m}× more coins!</p>
+   <button class="buy" id="yay">Yay!</button>`;
+  $('pop').classList.add('on');lastFocus=$('buy'+i);$('yay').focus();
+  confetti(40);
+}
 let lastFocus;
 function reveal(a,isNew){
   const notes=[262,330,392,523,659,784];notes.slice(0,2+a.r).forEach((f,i)=>tone(f,.22,'triangle',.13,i*.11));
+  const n=inc(a);
   $('pbox').innerHTML=`<div class="rays" style="--rc:${RC[a.r]}"></div><div class="big">${sprite(a)}</div>
    <span class="tag" style="background:${RC[a.r]}">${R[a.r].n}</span><h2 id="pn">${isNew?'New! ':''}${a.name}</h2>
-   <p>${isNew?'Added to your panda book.':`You now have ${S.owned[a.id]} of these.`} This panda earns <b>${INC[a.r]} coin${INC[a.r]>1?'s':''}</b> every second.</p>
+   <p>${isNew?'Added to your panda book.':`You now have ${S.owned[a.id]} of these.`} This panda earns <b>${fmt(n)} coin${n>1?'s':''}</b> every second.</p>
    <button class="buy" id="yay">Yay!</button>`;
   $('pop').classList.add('on');lastFocus=$('tap');$('yay').focus();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const cols=[...RB,'#fff'];for(let i=0;i<14+a.r*14;i++){const c=document.createElement('i');c.className='conf';
-      c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=1.4+Math.random()+'s';
-      document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+  confetti(14+a.r*14);
 }
 function closePop(){$('pop').classList.remove('on');lastFocus?.focus({preventScroll:true})}
 
@@ -431,10 +510,11 @@ let armed=0;
 function start(d){
   try{S=d&&d.s?d.s:JSON.parse(localStorage.getItem('pandaHatchery1')||'null')}catch(e){S=null}
   S=Object.assign(fresh(),S||{});
+  if(!Array.isArray(S.unlocked))S.unlocked=[];
   renderAll();
   window.claude?.hot?.snapshot?.(()=>({s:S}));
   $('tap').addEventListener('click',onTap);
-  $('shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(b)buyEgg(+b.dataset.e)});
+  $('shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;b.dataset.lock?unlockEgg(+b.dataset.e):buyEgg(+b.dataset.e)});
   $('ups').addEventListener('click',e=>{
     if(e.target.id==='uptap'&&S.coins>=tapCost()){S.coins-=tapCost();S.tapL++;tone(880,.12)}
     else if(e.target.id==='uphat'&&S.hatchL<HMAX&&S.coins>=hatchCost()){S.coins-=hatchCost();S.hatchL++;tone(880,.12)}
