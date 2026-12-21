@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+// Signing details stay out of the repo. See android/README.md.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+
+android {
+    namespace = 'com.pandaegghatchery.app'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.pandaegghatchery.app'
+        minSdk = 28 // Fire OS 7
+        targetSdk = 36 // Fire OS 16
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            release {
+                storeFile = file(keystore['storeFile'])
+                storePassword = keystore['storePassword']
+                keyAlias = keystore['keyAlias']
+                keyPassword = keystore['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keystoreFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+}
+
+// The game's source of truth is panda/index.html; rebuild the offline copy every time.
+def syncGame = tasks.register('syncGame', Exec) {
+    workingDir = rootProject.projectDir
+    commandLine 'node', 'scripts/sync-game.mjs'
+}
+tasks.named('preBuild') { dependsOn syncGame }
