@@ -1,6 +1,6 @@
 # Amazon Appstore listing
 
-**Display title:** Panda Egg Hatchery
+**Display title:** Panda Hatchery
 
 **Short description:** Tap bamboo coins, crack eggs and collect 40 original pandas. No ads, no purchases, and it works offline.
 
@@ -12,7 +12,7 @@ There are 40 pandas to find, from the Classic panda to the Legendary Galaxy pand
 
 Made for children aged 5 to 10. Coins are pretend and are earned only by playing. The chance of finding each panda is shown on every egg.
 
-For parents: there are no ads, no purchases, no chat, no accounts and no links out of the game. The app has no internet access and collects no data. Progress is saved only on the tablet.
+For parents: there are no ads, no purchases, no chat and no accounts. The only link is our support email, which opens after a question for grown-ups. The app has no internet access and collects no data. Progress is saved only on the tablet.
 
 **Product feature bullets:**
 
@@ -28,6 +28,7 @@ For parents: there are no ads, no purchases, no chat, no accounts and no links o
 
 ## Answers for the submission forms
 
+- Customer support email: Founder@beskgaming.com
 - Price: free. In-app items: none.
 - Does the app collect user data or transfer it to third parties? No.
 - Content rating questions (violence, drugs, gambling, ads, location, user content and so on): none.

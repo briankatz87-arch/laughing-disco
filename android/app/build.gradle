@@ -8,11 +8,11 @@ def keystore = new Properties()
 if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
 
 android {
-    namespace = 'com.pandaegghatchery.app'
+    namespace = 'com.beskgaming.pandahatchery'
     compileSdk = 36
 
     defaultConfig {
-        applicationId = 'com.pandaegghatchery.app'
+        applicationId = 'com.beskgaming.pandahatchery'
         minSdk = 28 // Fire OS 7
         targetSdk = 36 // Fire OS 16
         versionCode = 1

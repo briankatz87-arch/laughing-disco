@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panda egg hatchery</title>
-<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children.">
+<title>Panda Hatchery</title>
+<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children. The bottom of the page has the maker, BESK Gaming, and a support email for grown-ups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -126,6 +126,11 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .cnt{position:absolute;top:8px;right:8px;background:var(--acc);border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;padding:0 8px;color:#2d2240}
 #foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:#fff;margin-top:12px;font-size:15px}
 #foot p{margin:0;max-width:40em}
+#brand{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:2px solid rgba(255,255,255,.35);padding-top:16px}
+#logo{height:72px;display:flex;align-items:center;font-size:18px}
+#logo b{font-size:26px;margin-left:8px}
+#logo svg,#logo img{height:100%;width:auto;max-width:240px;display:block}
+#help{min-height:44px;border:0;background:none;color:#fff;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 #reset{min-height:44px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;padding:6px 16px;font-weight:600}
 
 /* reveal */
@@ -142,6 +147,8 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .box .tag{font-size:18px;padding:3px 16px}
 .box p{margin:10px 0 16px;font-size:18px}
 #yay{width:100%}
+#sums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+#mail{display:flex;align-items:center;justify-content:center;color:#2d2240;text-decoration:none;margin-bottom:14px}
 .conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:60;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -167,7 +174,7 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
   </svg>
 
   <div id="bar">
-    <h1>Panda egg hatchery<small>Tap to earn bamboo coins. Buy eggs. Hatch every panda!</small></h1>
+    <h1>Panda Hatchery<small>Tap to earn bamboo coins. Buy eggs. Hatch every panda!</small></h1>
     <div id="stats">
       <div class="pill" id="coins" aria-live="polite"><span class="coinslot"></span><b id="cn">0</b></div>
       <div id="rate"><b id="cps">0</b> coins each second<br>each tap gives <b id="tp">1</b></div>
@@ -205,6 +212,11 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
     <div id="foot">
       <p>Coins are pretend and are only earned by tapping. Nothing in this game costs real money. Your pandas are saved on this device.</p>
       <button id="reset">Start over</button>
+      <div id="brand">
+        <!-- Logo spot, 72px tall and up to 240px wide: replace the words inside #logo with the BESK Gaming logo as inline SVG. -->
+        <div id="logo">Made by <b>BESK Gaming</b></div>
+        <button id="help">Support for grown-ups: Founder@beskgaming.com</button>
+      </div>
     </div>
   </div>
 </section>
@@ -506,6 +518,23 @@ function reveal(a,isNew){
 }
 function closePop(){$('pop').classList.remove('on');lastFocus?.focus({preventScroll:true})}
 
+// Support email. A sum keeps young children from leaving the game by accident.
+const MAIL='Founder@beskgaming.com';
+function askGrownUp(){
+  const a=12+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*4),sum=a*b;
+  const picks=[sum,sum+a,sum-a,sum+10].sort(()=>Math.random()-.5);
+  $('pbox').innerHTML=`<h2 id="pn">Ask a grown-up</h2><p>Grown-ups, to email support, answer this: what is ${a} × ${b}?</p>
+   <div id="sums">${picks.map(n=>`<button class="buy" data-ok="${n===sum?1:''}">${n}</button>`).join('')}</div>
+   <button class="buy" id="yay">Back to the game</button>`;
+  $('pop').classList.add('on');lastFocus=$('help');$('yay').focus();
+}
+function showSupport(){
+  $('pbox').innerHTML=`<h2 id="pn">Support</h2><p>Email us at <b>${MAIL}</b></p>
+   <a class="buy" id="mail" href="mailto:${MAIL}?subject=Panda%20Hatchery%20support">Write an email</a>
+   <button class="buy" id="yay">Back to the game</button>`;
+  $('mail').focus();
+}
+
 let armed=0;
 function start(d){
   try{S=d&&d.s?d.s:JSON.parse(localStorage.getItem('pandaHatchery1')||'null')}catch(e){S=null}
@@ -521,7 +550,8 @@ function start(d){
     else return;
     renderTop();updateShop();save()});
   $('snd').addEventListener('click',()=>{S.sound=!S.sound;renderAll();save()});
-  $('pop').addEventListener('click',e=>{if(e.target.id==='yay'||e.target.id==='pop')closePop()});
+  $('help').addEventListener('click',askGrownUp);
+  $('pop').addEventListener('click',e=>{const ok=e.target.dataset.ok;if(ok!==undefined){ok?showSupport():closePop();return}if(e.target.id==='yay'||e.target.id==='pop')closePop()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').classList.contains('on'))closePop()});
   $('reset').addEventListener('click',()=>{const b=$('reset');
     if(!armed){armed=1;b.textContent='Tap again to erase all pandas';setTimeout(()=>{armed=0;b.textContent='Start over'},4000);return}

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No permissions on purpose, not even INTERNET: the game cannot send or receive data. -->
+<!-- No permissions on purpose, not even INTERNET: the game cannot send or receive data.
+     The support link only opens the tablet's own email app. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="true" />

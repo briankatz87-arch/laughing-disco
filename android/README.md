@@ -1,6 +1,6 @@
-# Panda Egg Hatchery for Amazon Fire tablets
+# Panda Hatchery for Amazon Fire tablets
 
-An Android app that holds an offline copy of `panda/index.html`. It asks for no permissions, not even internet access. It runs on Fire OS 7 (Android 9) and later.
+An Android app that holds an offline copy of `panda/index.html`. It asks for no permissions, not even internet access. The support link opens the tablet's own email app. It runs on Fire OS 7 (Android 9) and later.
 
 ## Build
 

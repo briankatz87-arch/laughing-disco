@@ -1,7 +1,10 @@
-package com.pandaegghatchery.app;
+package com.beskgaming.pandahatchery;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
@@ -10,6 +13,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -47,10 +51,21 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true; // children never leave the game
+                // Children never leave the game, except for the support email, which the
+                // game only offers after a question for grown-ups.
+                if ("mailto".equals(request.getUrl().getScheme())) writeEmail(request.getUrl());
+                return true;
             }
         });
         web.loadUrl(GAME_URL);
+    }
+
+    private void writeEmail(Uri address) {
+        try {
+            startActivity(new Intent(Intent.ACTION_SENDTO, address));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.no_email_app, Toast.LENGTH_LONG).show();
+        }
     }
 
     /** From Android 15 apps draw behind the system bars, which would cover the game's buttons. */
