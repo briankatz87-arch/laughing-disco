@@ -19,7 +19,7 @@ For parents: there are no ads, no purchases, no chat and no accounts. The only l
 **Product feature bullets:**
 
 - 40 original pandas to hatch and collect
-- A panda garden where you feed, wash and play with your pandas
+- A panda garden with animated snacks, bubble baths and ball games
 - 8 kinds of egg, with the chances always shown
 - No ads, no purchases and no data collection
 - Works offline

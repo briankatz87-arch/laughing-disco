@@ -40,6 +40,8 @@ await page.evaluate(() => scrollTo(0, 0));
 await page.click('#goCare');
 await shot(page, 'screenshot-5-care-garden');
 await page.evaluate(() => document.getElementById('careband').scrollIntoView());
+for (const id of [0, 1, 5]) await page.click(`#pal${id} .buy`); // a snack, a bath and a game
+await page.waitForTimeout(1100);
 await shot(page, 'screenshot-6-care-pandas');
 page = await open([{ e: 3, hp: 1 }]);
 await page.evaluate(() => { Math.random = () => 0.97; }); // Epic
