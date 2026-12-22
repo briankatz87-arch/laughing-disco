@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panda egg hatchery</title>
-<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with a sun, hills and your pandas bobbing on the grass. An idle tapper, egg-hatching and pet-collecting game for young children.">
+<title>Panda Hatchery</title>
+<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with your pandas on the grass. A second screen is a berry garden for looking after the pandas: snacks, baths and playtime make them happy with floating hearts. An idle tapper, egg-hatching and pet-collecting game for young children. Made by BESK Gaming, with a support email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,11 +16,13 @@
 --card:light-dark(#fff,#1f2d5e);--card2:light-dark(#f2f9ff,#273872);
 --ink:light-dark(#2d2240,#f4f0ff);--soft:light-dark(#625a78,#c2bde0);
 --sun:light-dark(#ffd23f,#f3efcf);--cloud:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14));
+--csky1:light-dark(#ff9d8a,#3a1f56);--csky2:light-dark(#ffe6b8,#8a4a78);--glad:light-dark(#ffe3ec,#6a3560);--careband:light-dark(#d94f7c,#4a1f45);
 --acc:#ffcf33;--line:#2d2240;
 --r0:#7d8aa3;--r1:#2fae52;--r2:#2b7fe8;--r3:#9447f5;--r4:#e89a00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:78px}
 body{background:var(--band);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--line)}
@@ -29,26 +31,33 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 
+/* screens */
+#nav{position:sticky;top:0;z-index:20;background:var(--line);display:flex;gap:10px;align-items:center;justify-content:center;padding:8px max(4vw,16px)}
+.tab{flex:1 1 0;max-width:280px;min-height:54px;border:3px solid #fff;border-radius:16px;background:transparent;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 10px;line-height:1.1}
+.tab svg{width:34px;height:34px;flex:none}
+.tab[aria-pressed=true]{background:var(--acc);color:#2d2240}
+[hidden]{display:none!important}
+
 /* stage */
-#stage{position:relative;min-height:clamp(470px,68vh,600px);background:linear-gradient(var(--sky1),var(--sky2) 70%);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+#stage,#garden{position:relative;min-height:clamp(470px,68vh,600px);background:linear-gradient(var(--sky1),var(--sky2) 70%);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 #sun{position:absolute;width:clamp(70px,11vw,110px);aspect-ratio:1;border-radius:50%;background:var(--sun);top:clamp(90px,16%,120px);right:7%;box-shadow:0 0 0 16px color-mix(in srgb,var(--sun) 28%,transparent),0 0 0 34px color-mix(in srgb,var(--sun) 12%,transparent);z-index:-2}
 .cloud{position:absolute;height:34px;border-radius:40px;background:var(--cloud);z-index:-2;animation:drift 50s linear infinite}
 .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
 .cloud::before{width:48px;height:48px;left:18px;top:-24px}.cloud::after{width:34px;height:34px;left:56px;top:-14px}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
-#hills{position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:-1}
-#bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between;padding:clamp(14px,2.4vw,26px) max(4vw,16px) 0}
-#bar h1{font-size:clamp(32px,5vw,52px);max-width:9.5em}
-#bar h1 small{display:block;font-size:17px;font-weight:500;color:var(--ink);opacity:.85;margin-top:6px;line-height:1.3}
-#stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:-1}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between;padding:clamp(14px,2.4vw,26px) max(4vw,16px) 0}
+.bar h1,.bar h2{font-size:clamp(32px,5vw,52px);max-width:9.5em}
+.bar h1 small,.bar h2 small{display:block;font-size:17px;font-weight:500;color:var(--ink);opacity:.85;margin-top:6px;line-height:1.3}
+.stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 var(--line)}
-#coins b{font-size:clamp(26px,3.6vw,36px);line-height:1}
-#coins .coin{width:44px;height:44px}
-#rate{font-size:15px;line-height:1.25;color:var(--soft)}
-#rate b{color:var(--ink)}
-#snd{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--line);padding:0}
+#coins b,#berries b{font-size:clamp(26px,3.6vw,36px);line-height:1}
+#coins .coin,#berries svg{width:44px;height:44px;display:block}
+.rate{font-size:15px;line-height:1.25;color:var(--soft)}
+.rate b{color:var(--ink)}
+#snd{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;flex:none}
 #snd svg{width:26px;height:26px}
-#mid{flex:1;display:grid;place-items:center;padding:10px 16px 18px;position:relative;z-index:2}
+.mid{flex:1;display:grid;place-items:center;padding:10px 16px 18px;position:relative;z-index:2}
 #nest{position:relative;display:grid;justify-items:center}
 #tap{width:clamp(160px,34vw,230px);aspect-ratio:.86;border:0;background:none;padding:0;position:relative;z-index:2;transition:transform .08s}
 #tap:active{transform:scale(.94)}
@@ -59,12 +68,12 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 #tap.coinmode.shake{animation:boop .18s}
 @keyframes boop{50%{transform:scale(.9)}}
 #nestimg{width:clamp(190px,40vw,270px);margin-top:-34px;position:relative;z-index:1}
-#hint{margin-top:6px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 16px;text-align:center;font-weight:600;font-size:17px;box-shadow:0 4px 0 var(--line);min-width:min(260px,80vw)}
-#prog{height:12px;border-radius:9px;background:var(--card2);border:2px solid var(--line);margin-top:6px;overflow:hidden}
-#prog i{display:block;height:100%;background:var(--acc);border-right:2px solid var(--line);transition:width .12s}
+.hint{margin-top:6px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 16px;text-align:center;font-weight:600;font-size:17px;box-shadow:0 4px 0 var(--line);min-width:min(260px,80vw)}
+.prog{height:12px;border-radius:9px;background:var(--card2);border:2px solid var(--line);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);border-right:2px solid var(--line);transition:width .12s}
 #queue{position:absolute;left:100%;bottom:58px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:600;margin-left:6px}
 #queue svg{width:34px;height:40px}
-#pets{position:absolute;inset:auto 0 0 0;height:30%;z-index:1;pointer-events:none}
+.pets{position:absolute;inset:auto 0 0 0;height:30%;z-index:1;pointer-events:none}
 .pet{position:absolute;width:clamp(56px,9.5vw,92px);transform:translateX(-50%);animation:bob 2.4s ease-in-out infinite}
 .pet svg{width:100%;display:block}
 @keyframes bob{50%{translate:0 -8px}}
@@ -75,7 +84,7 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px;color:#fff}
 .head h2{font-size:clamp(32px,4.4vw,46px)}
 .head p{margin:0;font-size:17px;max-width:44em}
-#shop,#ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+#shop,#ups,#cups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;gap:12px}
 .etop{display:flex;gap:12px;align-items:center}
 .etop svg{width:76px;height:84px;flex:none}
@@ -95,11 +104,11 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .odds em{font-style:normal;font-weight:700;font-size:16px}
 .rc{font-size:13px;font-weight:600}
 .unk svg{filter:brightness(0);opacity:.4}
-.buy{min-height:54px;border:3px solid var(--line);border-radius:16px;background:var(--acc);font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--line);margin-top:auto;padding:6px 10px;line-height:1.2}
+.buy{color:#2d2240;min-height:54px;border:3px solid var(--line);border-radius:16px;background:var(--acc);font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--line);margin-top:auto;padding:6px 10px;line-height:1.2}
 .buy.unl{background:#8fd3ff}
 .buy:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .buy:disabled{background:var(--card2);color:var(--soft);cursor:default;font-size:16px}
-#ups{margin-top:16px}
+#ups,#cups{margin-top:16px}
 .up{flex-direction:row;align-items:center;flex-wrap:wrap}
 .up svg{width:56px;height:56px;flex:none}
 .up div{flex:1 1 150px}
@@ -126,7 +135,40 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .cnt{position:absolute;top:8px;right:8px;background:var(--acc);border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;padding:0 8px;color:#2d2240}
 #foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:#fff;margin-top:12px;font-size:15px}
 #foot p{margin:0;max-width:40em}
+#brand{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:2px solid rgba(255,255,255,.35);padding-top:16px}
+#logo svg{height:96px;width:auto;display:block}
+#help{min-height:44px;border:0;background:none;color:#fff;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 #reset{min-height:44px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;padding:6px 16px;font-weight:600}
+
+/* care */
+#garden .rate{color:var(--ink)}
+#garden{background:linear-gradient(var(--csky1),var(--csky2) 70%)}
+#careband{background:var(--careband)}
+#bush{width:clamp(190px,40vw,280px);border:0;background:none;padding:0;position:relative;z-index:2;transition:transform .08s}
+#bush svg{display:block;width:100%;overflow:visible}
+#bush:active{transform:scale(.96)}
+#bush.shake{animation:sway .25s}
+@keyframes sway{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:14px}
+.pal{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px;text-align:center;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;gap:6px}
+.pal h3{font-size:18px}
+.pal .face{border:0;background:var(--card2);border-radius:16px;padding:12px 6px 4px;position:relative;display:block;width:100%}
+.pal .face>svg:first-child{width:min(120px,100%);display:block;margin:0 auto}
+.pal.glad .face{background:var(--glad)}
+.pal .buy{font-size:17px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:4px 6px}
+.pal .buy:disabled{font-size:16px}
+.pal .buy svg{width:28px;height:28px;flex:none}.pal .buy svg:last-child{width:22px;height:22px}
+.mood{font-size:15px;color:var(--soft);font-weight:600;line-height:1.25}
+.pal .glee{min-height:54px;margin-top:auto;display:flex;flex-direction:column;justify-content:center;gap:4px;font-weight:600;font-size:15px;line-height:1.2}
+.glee .prog{margin:0}.glee .prog i{background:#ff5d8a}
+.ht{position:absolute;width:20px;height:20px;pointer-events:none;animation:rise 2.6s ease-out infinite}
+.h1{left:10%;top:20%}.h2{right:8%;top:8%;width:26px;height:26px;animation-delay:-1.3s}
+.pet .ht{width:26%;height:auto}.pet .h1{left:-4%;top:4%}.pet .h2{right:-6%;top:-8%}
+@keyframes rise{0%{transform:translateY(16px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-22px) scale(1.1);opacity:0}}
+.burst{position:fixed;width:30px;height:30px;z-index:40;pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{from{transform:translate(0,0) scale(.5)}to{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+#nopals{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:24px;text-align:center;font-size:19px;font-weight:600}
+#nopals p{margin:0 0 14px}
 
 /* reveal */
 #pop{position:fixed;inset:0;background:rgba(20,10,45,.62);display:none;place-items:center;z-index:50;padding:16px}
@@ -142,6 +184,8 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .box .tag{font-size:18px;padding:3px 16px}
 .box p{margin:10px 0 16px;font-size:18px}
 #yay{width:100%}
+#sums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+#mail{display:flex;align-items:center;justify-content:center;color:#2d2240;text-decoration:none;margin-bottom:14px}
 .conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:60;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -153,11 +197,17 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 </defs></svg>
 
 <main>
+<nav id="nav" aria-label="Screens">
+  <button class="tab" id="goHatch" aria-pressed="true"></button>
+  <button class="tab" id="goCare" aria-pressed="false"></button>
+  <button id="snd" aria-label="Sound on" aria-pressed="true"></button>
+</nav>
+<div id="hatchView">
 <section id="stage">
   <div id="sun"></div>
   <div class="cloud" style="top:22%;width:120px;animation-delay:-8s"></div>
   <div class="cloud" style="top:38%;width:90px;animation-duration:70s;animation-delay:-40s"></div>
-  <svg id="hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 70 Q70 20 150 60 T300 50 T400 60 V160 H0Z" fill="var(--hill1)"/>
     <path d="M0 110 Q90 70 200 100 T400 90 V160 H0Z" fill="var(--hill2)"/>
     <g stroke="#2d2240" stroke-width="1.6" stroke-linecap="round" opacity=".55">
@@ -166,16 +216,15 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
     </g>
   </svg>
 
-  <div id="bar">
-    <h1>Panda egg hatchery<small>Tap to earn bamboo coins. Buy eggs. Hatch every panda!</small></h1>
-    <div id="stats">
-      <div class="pill" id="coins" aria-live="polite"><span class="coinslot"></span><b id="cn">0</b></div>
-      <div id="rate"><b id="cps">0</b> coins each second<br>each tap gives <b id="tp">1</b></div>
-      <button id="snd" aria-label="Sound on" aria-pressed="true"></button>
+  <div class="bar">
+    <h1>Panda Hatchery<small>Tap to earn bamboo coins. Buy eggs. Hatch every panda!</small></h1>
+    <div class="stats">
+      <div class="pill" id="coins" aria-live="polite"><span id="cicon"></span><b id="cn">0</b></div>
+      <div class="rate"><b id="cps">0</b> coins each second<br>each tap gives <b id="tp">1</b></div>
     </div>
   </div>
 
-  <div id="mid">
+  <div class="mid">
     <div id="nest">
       <button id="tap" aria-label="Tap the coin to earn coins"></button>
       <svg id="nestimg" viewBox="0 0 200 60" aria-hidden="true">
@@ -184,10 +233,10 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
         <path d="M30 22 Q100 4 170 22" fill="none" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/>
       </svg>
       <div id="queue"></div>
-      <div id="hint"><span id="ht">Tap the coin!</span><div id="prog" hidden><i></i></div></div>
+      <div class="hint"><span id="ht">Tap the coin!</span><div id="prog" class="prog" hidden><i></i></div></div>
     </div>
   </div>
-  <div id="pets" aria-hidden="true"></div>
+  <div class="pets" id="pets" aria-hidden="true"></div>
 </section>
 
 <section class="band" id="shopband">
@@ -203,11 +252,51 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
     <div class="head"><h2>Panda book</h2><div id="found"></div></div>
     <div id="book"></div>
     <div id="foot">
-      <p>Coins are pretend and are only earned by tapping. Nothing in this game costs real money. Your pandas are saved on this device.</p>
+      <p>Coins and berries are pretend and are only earned by playing. Nothing in this game costs real money. Your pandas are saved on this device.</p>
       <button id="reset">Start over</button>
+      <div id="brand">
+        <div id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 304" role="img" aria-label="BESK Gaming"><title>BESK Gaming</title><g stroke-linejoin="round" stroke-linecap="round"><g fill="#fff" stroke="#fff" stroke-width="26"><rect x="90" y="152" width="100" height="90"/><rect  x="20" y="131" width="112" height="92" rx="20"/><rect  x="139" y="131" width="112" height="92" rx="20"/><rect x="44" y="230" width="207" height="54" rx="16"/><rect  x="32" y="32" width="112" height="92" rx="20"/><g transform="translate(154 31) rotate(11 100 92)"><rect  x="0" y="0" width="112" height="92" rx="20"/></g></g><g fill="#2d2240" stroke="#2d2240" stroke-width="13"><rect x="90" y="152" width="100" height="90"/><rect  x="20" y="131" width="112" height="92" rx="20"/><rect  x="139" y="131" width="112" height="92" rx="20"/><rect x="44" y="230" width="207" height="54" rx="16"/><rect  x="32" y="32" width="112" height="92" rx="20"/><g transform="translate(154 31) rotate(11 100 92)"><rect  x="0" y="0" width="112" height="92" rx="20"/></g></g><rect  x="20" y="131" width="112" height="92" rx="20" fill="#22883a"/><rect  x="20" y="131" width="112" height="80" rx="20" fill="#36b54a"/><path  d="M59.1 180.5Q60.8 181.9 65 184.2Q69.2 186.6 73 186.6Q76.8 186.6 76.8 183.6Q76.8 182.2 75.7 181.2Q74.7 180.2 71.8 178.8Q68.9 177.5 67.5 176.7Q66 175.9 63.6 174.2Q61.2 172.4 60 170.6Q56.4 165.4 56.4 157.5Q56.4 149.6 62.3 144.1Q68.2 138.7 77.7 138.7Q84.2 138.7 89.7 140.1Q95.2 141.5 95.3 143.7Q95.3 144 95.3 144.3Q95.3 147.4 93.4 152.2Q91.4 157.1 90.6 157.6Q84.8 154.6 80.3 154.6Q75.7 154.6 75.7 157.9Q75.7 159.8 79.1 161.4Q79.8 161.7 81.1 162.4Q82.5 163 84.2 163.8Q86 164.7 88 166Q90 167.3 92.4 169.5Q97.2 174 97.2 181.3Q97.2 191 91.8 197.1Q86.5 203.2 75.5 203.4Q70.1 203.4 65.7 202.5Q61.3 201.6 58.1 199Q54.9 196.4 54.9 192.7Q54.9 189 56.2 185.4Q57.6 181.7 59.1 180.5Z" fill="#fff" stroke="#2d2240" stroke-width="9" paint-order="stroke"/><rect  x="139" y="131" width="112" height="92" rx="20" fill="#1c67c4"/><rect  x="139" y="131" width="112" height="80" rx="20" fill="#2f8df0"/><path  d="M187.4 201.2Q187.4 202.6 178.9 202.6L173.9 202.3Q169.4 202 169.4 201.1V140.7Q169.4 139.1 178.4 139.1Q187.4 139.1 187.4 140.7V163.7L198.4 140.7Q199 139.4 205.6 139.4Q217.5 139.4 218.2 141.5Q218.2 141.7 218.1 141.8L202.4 170.1L220.6 195.2Q220.6 195.4 218.9 196.7Q214.8 200.3 209.2 202.4Q207.5 203 205.8 203L203.6 202.9Q200.7 202.1 199.1 199.2L188.8 179.6H187.4Z" fill="#fff" stroke="#2d2240" stroke-width="9" paint-order="stroke"/><rect x="44" y="230" width="207" height="54" rx="16" fill="#6d28c9"/><rect x="44" y="230" width="207" height="45" rx="16" fill="#9447f5"/><path d="M72.7 258.5 72.7 252.7Q72.7 252.1 74 251.9Q75.2 251.7 76 251.7L77.7 251.9Q79.3 252.1 79.3 252.8L79.2 266.2Q78.3 266.8 75.7 267.4Q73.1 267.9 69.8 267.9Q63.6 267.9 59.8 263.9Q55.9 259.9 55.9 252.1Q55.9 245.4 59.7 241.3Q63.4 237.1 70 237.1Q73 237.1 75.4 237.7Q77.8 238.3 78.7 239.3Q78.8 239.6 78.8 240.5Q78.8 241.5 78.1 243.2Q77.5 245 76.7 245.8Q75.9 246.7 75.5 246.7Q75.1 246.7 74.7 246.4Q74.3 246 73.1 245.7Q71.9 245.3 70.8 245.3Q68.2 245.3 66.5 247Q64.9 248.7 64.9 252.3Q64.9 255.9 66.5 257.8Q68.2 259.7 70.4 259.7Q72.7 259.7 72.7 258.5ZM107.6 267.6Q103.8 267.6 103.5 266.4L102.1 260.9H95.3L94.1 266.2Q93.8 267.5 89.9 267.5Q87.9 267.5 86.9 267.3Q85.9 267 85.9 266.9L93.5 237.9Q93.5 237.5 99.4 237.5Q105.2 237.5 105.2 237.9L112.7 266.9Q112.7 267.2 110.7 267.4Q108.7 267.6 107.6 267.6ZM96.4 255.4H100.9L98.9 246.5H98.7ZM149.5 267.5Q145.7 267.5 145.7 266.7L144.8 249.5L139.5 266.9Q139.4 267.4 136.6 267.4Q133.9 267.4 133.8 266.9L128.4 249.3L127.8 266.4Q127.8 267.1 126.2 267.3Q124.6 267.5 123.5 267.5Q122.5 267.5 121.5 267.4Q119.4 267.1 119.5 266.3L120.5 238.5Q120.5 237.5 125.7 237.5Q127.2 237.5 129.5 237.7Q131.7 237.9 132 238.6L136.8 252.1L141 238.6Q141.3 237.5 146.9 237.5Q148.5 237.5 150.7 237.7Q152.9 237.9 152.9 238.5L154.1 266.6Q154.1 267.1 152.4 267.3Q150.8 267.5 149.5 267.5ZM165.2 260.1V244.9H162.1Q161.4 244.9 161.1 243Q161 242.1 161 241.2Q161 240.2 161.1 239.3Q161.4 237.5 162.1 237.5H176.5Q177.3 237.5 177.5 239.3Q177.7 240.2 177.7 241.2Q177.7 242.1 177.5 243Q177.3 244.9 176.5 244.9H173.7V260.1H176.7Q177.4 260.1 177.7 262Q177.9 262.9 177.9 263.8Q177.9 264.8 177.7 265.7Q177.4 267.5 176.7 267.5H162.2Q161.5 267.5 161.2 265.7Q161.1 264.8 161.1 263.8Q161.1 262.9 161.2 262Q161.5 260.1 162.2 260.1ZM208.2 266.6Q208.2 267.5 204.2 267.5Q200.2 267.5 199.8 266.8L192.7 253.4V266.8Q192.7 267.5 188.7 267.5Q184.7 267.5 184.7 266.8V238.1Q184.7 237.5 188.1 237.5Q189.5 237.5 191.2 237.7Q193 237.9 193.4 238.6L200.3 251.8V238.3Q200.3 237.5 204.2 237.5Q208.2 237.5 208.2 238.3ZM232.4 258.5 232.5 252.7Q232.5 252.1 233.7 251.9Q234.9 251.7 235.8 251.7L237.4 251.9Q239.1 252.1 239.1 252.8L238.9 266.2Q238 266.8 235.4 267.4Q232.8 267.9 229.5 267.9Q223.3 267.9 219.5 263.9Q215.7 259.9 215.7 252.1Q215.7 245.4 219.4 241.3Q223.1 237.1 229.7 237.1Q232.7 237.1 235.1 237.7Q237.6 238.3 238.5 239.3Q238.5 239.6 238.5 240.5Q238.5 241.5 237.9 243.2Q237.2 245 236.4 245.8Q235.6 246.7 235.2 246.7Q234.9 246.7 234.5 246.4Q234 246 232.8 245.7Q231.6 245.3 230.5 245.3Q227.9 245.3 226.2 247Q224.6 248.7 224.6 252.3Q224.6 255.9 226.3 257.8Q228 259.7 230.2 259.7Q232.4 259.7 232.4 258.5Z" fill="#fff" stroke="#2d2240" stroke-width="7" paint-order="stroke"/><rect  x="32" y="32" width="112" height="92" rx="20" fill="#d13a4c"/><rect  x="32" y="32" width="112" height="80" rx="20" fill="#ff5a5f"/><path  d="M108.5 56.8Q108.5 66.2 100.4 71Q104.8 72.6 107.8 76.6Q110.7 80.5 110.7 87.8Q110.7 95 105.4 99.3Q100 103.5 90 103.5H68.8Q67.3 103.5 66.3 102.5Q65.3 101.4 65.3 99.7V42.1Q65.3 41.1 65.6 40.8Q65.9 40.5 66.9 40.5H87.4Q108.5 40.5 108.5 56.8ZM82.6 55.1V66.9H83Q91.6 66.9 91.6 61.1Q91.6 58 90 56.5Q88.3 55.1 84.4 55.1ZM82.6 77.5V89.2H84.2Q88 89.2 89.8 87.8Q91.6 86.3 91.6 83.2Q91.6 80 90 78.8Q88.3 77.5 84.4 77.5Z" fill="#fff" stroke="#2d2240" stroke-width="9" paint-order="stroke"/><g transform="translate(154 31) rotate(11 100 92)"><rect  x="0" y="0" width="112" height="92" rx="20" fill="#e39d10"/><rect  x="0" y="0" width="112" height="80" rx="20" fill="#ffcf33"/><path  d="M67 33.5Q68.7 33.5 68.7 39.8Q68.7 41.7 68.3 44.3Q67.9 46.8 66.8 46.8H55.4V55.8H71.9Q73.5 55.8 74 59.8Q74.3 61.5 74.3 63.4Q74.3 65.4 73.7 68.4Q73.2 71.5 71.9 71.5H41.2Q37.7 71.5 37.7 68.7V10.8Q37.7 8.5 39.8 8.5H72Q73.9 8.5 73.9 16.5Q73.9 24.4 72 24.4H55.4V33.5Z" fill="#fff" stroke="#2d2240" stroke-width="9" paint-order="stroke"/></g></g></svg></div>
+        <button id="help">Support for grown-ups: Founder@beskgaming.com</button>
+      </div>
     </div>
   </div>
 </section>
+</div>
+
+<div id="careView" hidden>
+<section id="garden">
+  <div class="cloud" style="top:24%;width:110px;animation-delay:-20s"></div>
+  <div class="cloud" style="top:36%;width:90px;animation-duration:70s;animation-delay:-55s"></div>
+  <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q70 20 150 60 T300 50 T400 60 V160 H0Z" fill="var(--hill1)"/>
+    <path d="M0 110 Q90 70 200 100 T400 90 V160 H0Z" fill="var(--hill2)"/>
+    <g stroke="#2d2240" stroke-width="1.6" stroke-linecap="round" opacity=".55">
+      <path d="M18 58 V24 M14 40 L18 36 M22 32 L18 28 M30 54 V30 M30 42 L35 38" fill="none" stroke="#2f8a3c" stroke-width="3.2" opacity="1"/>
+      <path d="M372 54 V18 M372 30 L378 26 M366 40 L372 36 M384 56 V32 M384 44 L389 40" fill="none" stroke="#2f8a3c" stroke-width="3.2" opacity="1"/>
+    </g>
+  </svg>
+  <div class="bar">
+    <h2>Panda garden<small>Tap the bush to pick berries. Use berries to look after your pandas!</small></h2>
+    <div class="stats">
+      <div class="pill" id="berries"><span id="bicon"></span><b id="bn">0</b></div>
+      <div class="rate"><b id="bpm">0</b> berries each minute<br>a berry every <b id="bt">10</b> taps</div>
+    </div>
+  </div>
+  <div class="mid"><div style="display:grid;justify-items:center">
+    <button id="bush" aria-label="Tap the bush to pick berries"></button>
+    <div class="hint"><span id="bh">Tap the berry bush!</span><div class="prog" id="bprog"><i></i></div></div>
+  </div></div>
+  <div class="pets" id="cpets" aria-hidden="true"></div>
+</section>
+<section class="band" id="careband">
+  <div class="wrap">
+    <div class="head"><h2>Look after your pandas</h2><p><b id="gladn"></b> A cared-for panda stays happy for 10 minutes of play and helps pick berries. Time stops when you close the game.</p></div>
+    <div id="pals"></div>
+    <div id="nopals" hidden><p>No pandas here yet. Hatch your first one!</p><button class="buy" id="hatchFirst">Go and hatch a panda</button></div>
+    <div id="cups"></div>
+  </div>
+</section>
+</div>
 </main>
 
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn">
@@ -281,7 +370,7 @@ const mir=s=>s+`<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
 const RB=['#ff5d73','#ff9f1c','#ffd23f','#4cc96b','#3aa6ff','#9b5cff'];
 const PAL={rainbow:RB,candy:['#ff5d9e','#ff9ad5','#3ad0ff','#ffb000','#a061d8','#3fbf8a'],galaxy:['#6b4cff','#ff5dc8','#2fb8f0','#9b5cff','#4b3bb8','#2b2470']};
 
-function sprite(a){
+function sprite(a,mood){
   const h=k=>a.x.includes(k), c=a.c, pal=PAL[a.d];
   const d=i=>pal?pal[i%6]:a.d;
   let s=`<ellipse cx="50" cy="95" rx="26" ry="4" fill="#000" opacity=".15"/>`;
@@ -320,7 +409,10 @@ function sprite(a){
   else{const ec=a.red?O:'#1a1424';for(const x of[41,59])s+=`<ellipse cx="${x}" cy="46" rx="4" ry="5" fill="${ec}"/><circle cx="${x-1.3}" cy="44" r="1.6" fill="#fff"/><circle cx="${x+1.2}" cy="48" r=".8" fill="#fff"/>`}
   if(h('goggles'))s+=`<path d="M25 44 H75" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M25 44 H75" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/><circle class="o" cx="40" cy="46" r="9" fill="#8fd3ff" fill-opacity=".45"/><circle class="o" cx="60" cy="46" r="9" fill="#8fd3ff" fill-opacity=".45"/><path d="M75 54 V22" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M75 54 V22" stroke="#ff9f1c" stroke-width="3.6" stroke-linecap="round"/>`;
   // nose, mouth, blush
-  s+=`<ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="${O}"/><path d="M45.5 57 Q47.7 60 50 57 Q52.3 60 54.5 57" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="${O}"/>`+(
+    mood==='sad'?`<path d="M45 61.5 Q50 56.5 55 61.5" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/><path d="M33 37 L42 32.5 M67 37 L58 32.5" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><path d="M34 53 C30.5 58 31 62 34 62 C37 62 37.5 58 34 53Z" fill="#6cc8ff" stroke="${O}" stroke-width="1.2"/>`
+    :mood==='glad'?`<path d="M44 57.5 Q50 59 56 57.5 Q55 65 50 65 Q45 65 44 57.5Z" fill="#ff5d73" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`
+    :`<path d="M45.5 57 Q47.7 60 50 57 Q52.3 60 54.5 57" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`);
   s+=`<ellipse cx="32" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/><ellipse cx="68" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/>`;
   // hats and top things
   if(h('muffs'))s+=`<path d="M27 38 Q50 6 73 38" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M27 38 Q50 6 73 38" fill="none" stroke="#ff5d73" stroke-width="3.6" stroke-linecap="round"/><circle class="o" cx="26" cy="40" r="8" fill="#fff"/><circle class="o" cx="74" cy="40" r="8" fill="#fff"/>`;
@@ -346,7 +438,7 @@ function sprite(a){
   if(h('bubbles'))s+=[[86,40,4.4],[90,28,3.2],[85,17,2.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#dff4ff" stroke="${O}" stroke-width="1.3"/>`).join('');
   if((a.r>=3||h('sparkle'))&&!h('comet')&&!h('helmet'))s+=[[12,30,6],[88,38,5],[16,58,4],[86,10,4]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
   if(h('helmet'))s+=`<ellipse class="o" cx="50" cy="77" rx="24" ry="5" fill="#d6d2cc"/><circle cx="50" cy="42" r="37" fill="#bfeaff" fill-opacity=".28" stroke="${O}" stroke-width="2.4"/><path d="M26 30 Q32 16 44 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="${a.name}">${s}</svg>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${mood?mood==='sad'?'Sad ':'Happy ':''}${a.name}">${s}</svg>`;
 }
 
 let eid=0;
@@ -366,12 +458,31 @@ function eggSvg(e,crack=0){
 }
 const coinSvg=(cls='coin')=>`<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><circle class="o" cx="20" cy="20" r="17" fill="#ffcf33"/><circle cx="20" cy="20" r="12" fill="none" stroke="#e0a100" stroke-width="2"/><g transform="rotate(-25 20 20)"><rect x="17" y="9" width="6" height="22" rx="2" fill="#7ccf4d" stroke="#2f6b2a" stroke-width="1.4"/><path d="M17 16H23M17 24H23" stroke="#2f6b2a" stroke-width="1.4"/></g><path d="M9 13 Q12 8 17 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></svg>`;
 const lockSvg=()=>`<svg class="lk" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 19 V13 a8 8 0 0 1 16 0 V19" fill="none" stroke="${O}" stroke-width="7.4" stroke-linecap="round"/><path d="M12 19 V13 a8 8 0 0 1 16 0 V19" fill="none" stroke="#c9ced9" stroke-width="3.4" stroke-linecap="round"/><rect class="o" x="6" y="17" width="28" height="20" rx="5" fill="#ffcf33"/><circle cx="20" cy="25" r="3" fill="${O}"/><path d="M20 26 V31" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const heartSvg=(cls='')=>`<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><path class="o" d="M20 35 C4 24 3 14 7 9 C12 3 18 6 20 12 C22 6 28 3 33 9 C37 14 36 24 20 35Z" fill="#ff5d8a"/><path d="M10 14 Q11 10 14 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const berry=(x,y,r)=>`<circle class="o" cx="${x}" cy="${y}" r="${r}" fill="#6a78ff"/><path d="${star5(x,y-r*.25,r*.58)}" fill="#2e2f9a"/><circle cx="${x-r*.5}" cy="${y+r*.35}" r="${r*.17}" fill="#fff"/>`;
+const berrySvg=()=>`<svg viewBox="0 0 40 40" aria-hidden="true">${berry(20,21,15)}</svg>`;
+// frac: how close the next berry is, shown as berries ripening on the bush
+const RIPE=[[62,70],[132,58],[98,44],[82,104],[146,98],[38,104],[116,84],[104,122],[60,130],[150,128]];
+function bushSvg(frac){
+  const n=Math.floor(frac*RIPE.length+.001),leaf=[[48,108,36],[152,108,36],[62,72,36],[138,72,36],[100,54,38],[100,104,46]];
+  return `<svg viewBox="0 0 200 165" aria-hidden="true"><ellipse cx="100" cy="156" rx="78" ry="7" fill="#000" opacity=".16"/><path class="o" d="M86 120 L82 156 H118 L114 120Z" fill="#a86b35"/>`+
+   leaf.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+1.5}" fill="${O}"/>`).join('')+leaf.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r-1}" fill="${i%2?'#3fa64a':'#4db956'}"/>`).join('')+
+   `<path d="M54 60 Q60 48 72 46 M86 34 Q96 24 110 28 M132 50 Q144 50 152 60 M26 100 Q28 86 38 82 M76 92 Q84 80 98 80 M124 104 Q134 100 142 108" fill="none" stroke="#a5e87a" stroke-width="4" stroke-linecap="round"/>`+
+   RIPE.map(([x,y],i)=>i<n?berry(x,y,9.5):`<circle cx="${x}" cy="${y}" r="5" fill="#d6f2a0" stroke="${O}" stroke-width="1.8"/>`).join('')+`</svg>`;
+}
+// The three things a panda can ask for, in turn.
+const WISH=[
+ {n:'Snack',say:'I am hungry!',svg:`<g transform="rotate(25 20 20)"><rect class="o" x="15" y="3" width="10" height="34" rx="3" fill="#7ccf4d"/><path d="M15 14H25M15 26H25" stroke="${O}" stroke-width="2"/></g><path class="o" d="M25 14 Q30 5 38 8 Q36 16 25 14Z" fill="#4db956"/>`},
+ {n:'Bath',say:'I need a bath!',svg:`<path class="o" d="M4 21 H36 Q35 35 26 35 H14 Q5 35 4 21Z" fill="#5fc0f5"/><circle class="o" cx="12" cy="17" r="6" fill="#fff"/><circle class="o" cx="22" cy="14" r="7" fill="#fff"/><circle class="o" cx="30" cy="18" r="4.5" fill="#fff"/>`},
+ {n:'Play',say:'Play with me!',svg:`<circle class="o" cx="20" cy="20" r="16" fill="#ffd23f"/><path d="M20 4 Q8 20 20 36 Q32 20 20 4Z" fill="#ff5d73" stroke="${O}" stroke-width="2"/><circle cx="20" cy="5.5" r="2.5" fill="#fff" stroke="${O}" stroke-width="1.6"/>`}];
+const wishSvg=w=>`<svg viewBox="0 0 40 40" aria-hidden="true">${w.svg}</svg>`;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en-US'):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'K':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M'};
 const $=id=>document.getElementById(id);
 
 // state
 let S;
-const fresh=()=>({coins:0,tapL:0,hatchL:0,owned:{},queue:[],unlocked:[],sound:true});
+const fresh=()=>({coins:0,tapL:0,hatchL:0,owned:{},queue:[],unlocked:[],sound:true,
+  berries:3,bushTaps:0,basketL:0,gardenL:0,care:{}}); // care: panda id -> {t: happy seconds left, n: times cared for};
 const tapPow=()=>1+S.tapL*2;
 const crackPow=()=>1+S.hatchL;
 const tapCost=()=>Math.round(15*1.8**S.tapL);
@@ -379,6 +490,16 @@ const hatchCost=()=>Math.round(60*2.4**S.hatchL);
 const HMAX=6;
 const locked=i=>!!EGGS[i].unlock&&!S.unlocked.includes(i);
 const cps=()=>P.reduce((t,a)=>t+(S.owned[a.id]||0)*inc(a),0);
+// Care tuning. Berries come far slower than coins: 10 taps each, or 2 a minute on their own.
+const GLAD=600; // seconds of play that a cared-for panda stays happy
+const TAPS=[10,8,6,5,4];
+const GMAX=5;
+const careCost=a=>a.r+1;
+const glad=a=>(S.care[a.id]?.t||0)>0;
+const gladCount=()=>P.filter(a=>S.owned[a.id]&&glad(a)).length;
+const berryPerMin=()=>2+S.gardenL+gladCount()*.1;
+const basketCost=()=>[20,60,150,300][S.basketL];
+const gardenCost=()=>[15,35,80,160,320][S.gardenL];
 const save=()=>{try{localStorage.setItem('pandaHatchery1',JSON.stringify(S))}catch(e){}};
 
 // sound
@@ -442,9 +563,106 @@ function renderBook(){
 }
 function renderAll(){renderTop();renderStage();renderPets();buildShop();renderBook();$('snd').innerHTML=sndIcon();$('snd').setAttribute('aria-pressed',S.sound);$('snd').setAttribute('aria-label',S.sound?'Sound on':'Sound off')}
 
+// care screen
+let view='hatch';
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hearts=()=>heartSvg('ht h1')+heartSvg('ht h2');
+const mine=()=>P.filter(a=>S.owned[a.id]);
+const berriesTxt=n=>`${fmt(n)} ${n===1?'berry':'berries'}`;
+function renderBush(){
+  const need=TAPS[S.basketL],f=S.bushTaps/need,left=need-S.bushTaps;
+  $('bush').innerHTML=bushSvg(f);$('bprog').firstChild.style.width=f*100+'%';
+  $('bh').textContent=S.bushTaps?`${left} more tap${left===1?'':'s'} for a berry!`:'Tap the berry bush!';
+  $('bt').textContent=need;
+}
+function renderCarePets(){
+  // Sad and happy pandas both show, rarest first.
+  $('cpets').innerHTML=mine().sort((a,b)=>b.r-a.r||b.egg-a.egg).slice(0,8).map((a,i)=>`<div class="pet" style="left:${SPOTS[i][0]}%;bottom:${SPOTS[i][1]}%;animation-delay:${-i*.37}s">${sprite(a,glad(a)?'glad':'sad')}${glad(a)?hearts():''}</div>`).join('');
+}
+const wish=a=>WISH[((S.care[a.id]?.n||0)+a.id)%3];
+function palCard(a){
+  const g=glad(a),w=wish(a);
+  return `<article class="pal${g?' glad':''}" id="pal${a.id}"><button class="face" data-pal="${a.id}" aria-label="${g?`Pet the happy ${a.name}`:`${w.n} for the sad ${a.name}`}">${sprite(a,g?'glad':'sad')}${g?hearts():''}</button>
+   <h3>${a.name}</h3>${g?`<span class="mood">Thank you!</span><div class="glee"><span class="left"></span><div class="prog"><i></i></div></div>`
+   :`<span class="mood">${w.say}</span><button class="buy" data-pal="${a.id}">${wishSvg(w)}<span></span>${berrySvg()}</button>`}</article>`;
+}
+function updateCare(){
+  $('bn').textContent=fmt(S.berries);$('bpm').textContent=berryPerMin().toFixed(1).replace(/\.0$/,'');
+  for(const a of mine()){const el=$('pal'+a.id);if(!el)continue;
+    if(glad(a)){const t=S.care[a.id].t,m=Math.ceil(t/60);
+      el.querySelector('.left').textContent=`Happy! ${m} min left`;
+      el.querySelector('.prog i').style.width=t/GLAD*100+'%';
+    }else{const b=el.querySelector('.buy'),c=careCost(a),ok=S.berries>=c;b.disabled=!ok;
+      const n=Math.ceil(c-S.berries);
+      const w=wish(a).n;
+      b.children[1].textContent=ok?`${w} ${c}`:`Need ${n}`;
+      b.setAttribute('aria-label',ok?`${w} for ${berriesTxt(c)}`:`Need ${n} more ${n===1?'berry':'berries'}`)}
+  }
+  const up=(id,cost,done)=>{const b=$(id);b.disabled=cost===undefined||S.berries<cost;
+    b.textContent=cost===undefined?done:S.berries<cost?`Need ${berriesTxt(Math.ceil(cost-S.berries)).replace(' ',' more ')}`:`Upgrade for ${berriesTxt(cost)}`};
+  up('upbasket',basketCost(),'All done, super basket!');up('upgarden',gardenCost(),'All done, garden is full!');
+}
+function renderCareUps(){
+  $('cups').innerHTML=`<article class="card up">${bushSvg(1)}<div><h3>Bigger basket</h3><p>A berry every ${TAPS[S.basketL]} taps.${basketCost()?` Next: every ${TAPS[S.basketL+1]} taps.`:''}</p></div><button class="buy" id="upbasket"></button></article>
+  <article class="card up">${berrySvg()}<div><h3>Grow the garden</h3><p>The garden grows ${2+S.gardenL} berries a minute by itself.${gardenCost()?` Next: ${3+S.gardenL}.`:''}</p></div><button class="buy" id="upgarden"></button></article>`;
+}
+function renderGlad(){const n=mine().length;$('gladn').textContent=n?`${gladCount()} of ${n} ${n===1?'panda is':'pandas are'} happy.`:''}
+function renderCare(){
+  const list=mine();
+  $('pals').innerHTML=list.map(palCard).join('');$('pals').hidden=!list.length;$('nopals').hidden=!!list.length;
+  renderBush();renderCarePets();renderCareUps();renderGlad();updateCare();
+}
+function refreshPal(a){
+  const el=$('pal'+a.id);if(!el)return;
+  const had=el.contains(document.activeElement);
+  el.outerHTML=palCard(a);renderCarePets();renderGlad();updateCare();
+  if(had)$('pal'+a.id).querySelector('.face').focus({preventScroll:true});
+}
+function show(v){
+  view=v;const c=v==='care';
+  $('hatchView').hidden=c;$('careView').hidden=!c;
+  $('goHatch').setAttribute('aria-pressed',!c);$('goCare').setAttribute('aria-pressed',c);
+  // The hidden screen keeps no drawings, so only one set of pandas is animated.
+  if(c)renderCare();else{$('pals').innerHTML=$('cpets').innerHTML='';renderAll()}
+  scrollTo(0,0);
+}
+function tapBush(ev){
+  const b=$('bush');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  if(++S.bushTaps>=TAPS[S.basketL]){S.bushTaps=0;S.berries++;
+    const r=b.getBoundingClientRect();floatText(ev.clientX||r.left+r.width/2,ev.clientY||r.top+r.height/3,'+1 berry','garden');
+    tone(660,.1);tone(990,.16,'triangle',.12,.08);save();
+  }else tone(240+S.bushTaps*22,.06,'triangle',.08);
+  renderBush();updateCare();
+}
+function heartBurst(el,n){
+  if(calm())return;
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='burst';d.innerHTML=heartSvg();
+    d.style.left=r.left+r.width/2-15+'px';d.style.top=r.top+r.height*.4+'px';
+    d.style.setProperty('--dx',(Math.random()*150-75).toFixed()+'px');d.style.setProperty('--dy',(-40-Math.random()*90).toFixed()+'px');
+    document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+}
+function carePal(id){
+  const a=P[id],cost=careCost(a);
+  if(!S.owned[id])return;
+  if(glad(a)){heartBurst($('pal'+id).querySelector('.face'),3);tone(784,.1);return} // petting is free
+  if(S.berries<cost){tone(200,.12);return}
+  S.berries-=cost;S.care[id]={t:GLAD,n:(S.care[id]?.n||0)+1};
+  refreshPal(a);heartBurst($('pal'+id).querySelector('.face'),8);
+  [523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.12,i*.08));
+  if(mine().length>1&&gladCount()===mine().length){confetti(40);tone(1047,.3,'triangle',.13,.26)}
+  save();
+}
+function tickCare(dt){
+  S.berries+=berryPerMin()/60*dt;
+  for(const a of mine()){const c=S.care[a.id];if(!c||c.t<=0)continue;
+    c.t=Math.max(0,c.t-dt);if(!c.t&&view==='care')refreshPal(a)}
+  if(view==='care')updateCare();
+}
+
 // actions
-function floatText(x,y,txt){
-  const st=$('stage'),r=st.getBoundingClientRect(),f=document.createElement('span');
+function floatText(x,y,txt,on='stage'){
+  const st=$(on),r=st.getBoundingClientRect(),f=document.createElement('span');
   f.className='float';f.textContent=txt;f.style.left=(x-r.left-14)+'px';f.style.top=(y-r.top-30)+'px';
   st.appendChild(f);setTimeout(()=>f.remove(),950);
 }
@@ -506,13 +724,42 @@ function reveal(a,isNew){
 }
 function closePop(){$('pop').classList.remove('on');lastFocus?.focus({preventScroll:true})}
 
+// Support email. A sum keeps young children from leaving the game by accident.
+const MAIL='Founder@beskgaming.com';
+function askGrownUp(){
+  const a=12+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*4),sum=a*b;
+  const picks=[sum,sum+a,sum-a,sum+10].sort(()=>Math.random()-.5);
+  $('pbox').innerHTML=`<h2 id="pn">Ask a grown-up</h2><p>Grown-ups, to email support, answer this: what is ${a} × ${b}?</p>
+   <div id="sums">${picks.map(n=>`<button class="buy" data-ok="${n===sum?1:''}">${n}</button>`).join('')}</div>
+   <button class="buy" id="yay">Back to the game</button>`;
+  $('pop').classList.add('on');lastFocus=$('help');$('yay').focus();
+}
+function showSupport(){
+  $('pbox').innerHTML=`<h2 id="pn">Support</h2><p>Email us at <b>${MAIL}</b></p>
+   <a class="buy" id="mail" href="mailto:${MAIL}?subject=Panda%20Hatchery%20support">Write an email</a>
+   <button class="buy" id="yay">Back to the game</button>`;
+  $('mail').focus();
+}
+
 let armed=0;
 function start(d){
+  $('goHatch').innerHTML=eggSvg(EGGS[0])+'Hatch';$('goCare').innerHTML=heartSvg()+'Care';$('cicon').innerHTML=coinSvg();$('bicon').innerHTML=berrySvg();
   try{S=d&&d.s?d.s:JSON.parse(localStorage.getItem('pandaHatchery1')||'null')}catch(e){S=null}
   S=Object.assign(fresh(),S||{});
   if(!Array.isArray(S.unlocked))S.unlocked=[];
-  renderAll();
-  window.claude?.hot?.snapshot?.(()=>({s:S}));
+  if(!S.care||typeof S.care!=='object')S.care={};
+  renderAll();if(d&&d.v==='care')show('care');
+  window.claude?.hot?.snapshot?.(()=>({s:S,v:view}));
+  $('goHatch').addEventListener('click',()=>show('hatch'));
+  $('goCare').addEventListener('click',()=>show('care'));
+  $('hatchFirst').addEventListener('click',()=>{show('hatch');$('tap').focus({preventScroll:true})});
+  $('bush').addEventListener('click',tapBush);
+  $('pals').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(b)carePal(+b.dataset.pal)});
+  $('cups').addEventListener('click',e=>{
+    if(e.target.id==='upbasket'&&S.berries>=basketCost()){S.berries-=basketCost();S.basketL++;S.bushTaps=0}
+    else if(e.target.id==='upgarden'&&S.berries>=gardenCost()){S.berries-=gardenCost();S.gardenL++}
+    else return;
+    tone(880,.12);renderCareUps();renderBush();updateCare();save()});
   $('tap').addEventListener('click',onTap);
   $('shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;b.dataset.lock?unlockEgg(+b.dataset.e):buyEgg(+b.dataset.e)});
   $('ups').addEventListener('click',e=>{
@@ -521,14 +768,16 @@ function start(d){
     else return;
     renderTop();updateShop();save()});
   $('snd').addEventListener('click',()=>{S.sound=!S.sound;renderAll();save()});
-  $('pop').addEventListener('click',e=>{if(e.target.id==='yay'||e.target.id==='pop')closePop()});
+  $('help').addEventListener('click',askGrownUp);
+  $('pop').addEventListener('click',e=>{const ok=e.target.dataset.ok;if(ok!==undefined){ok?showSupport():closePop();return}if(e.target.id==='yay'||e.target.id==='pop')closePop()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').classList.contains('on'))closePop()});
   $('reset').addEventListener('click',()=>{const b=$('reset');
     if(!armed){armed=1;b.textContent='Tap again to erase all pandas';setTimeout(()=>{armed=0;b.textContent='Start over'},4000);return}
     armed=0;b.textContent='Start over';const snd=S.sound;S=fresh();S.sound=snd;renderAll();save()});
   let last=performance.now(),n=0;
   setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;const c=cps();
-    if(c){S.coins+=c*dt;renderTop();updateShop()}
+    if(c){S.coins+=c*dt;if(view==='hatch'){renderTop();updateShop()}}
+    tickCare(dt);
     if(++n%15===0)save()},200);
   addEventListener('pagehide',save);
 }
