@@ -18,7 +18,8 @@ await context.route('**/*', route => {
 
 // A game in progress, so the shop, panda book and garden have something to show.
 const owned = Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 15, 17, 20].map((id, i) => [id, 1 + (i * 7) % 4]));
-const save = queue => ({ coins: 6240, tapL: 3, hatchL: 1, owned, queue, unlocked: [4], sound: false });
+const save = queue => ({ coins: 6240, tapL: 3, hatchL: 1, owned, queue, unlocked: [4], sound: false,
+  berries: 24, bushTaps: 6, care: { 2: { t: 540, n: 1 }, 4: { t: 400, n: 2 }, 17: { t: 300, n: 1 }, 10: { t: 200, n: 1 } } });
 async function open(queue) {
   const page = await context.newPage();
   await page.addInitScript(s => localStorage.setItem('pandaHatchery1', s), JSON.stringify(save(queue)));
@@ -35,6 +36,11 @@ for (const [id, name] of [['shopband', 'screenshot-2-shop'], ['bookband', 'scree
   await page.evaluate(i => document.getElementById(i).scrollIntoView(), id);
   await shot(page, name);
 }
+await page.evaluate(() => scrollTo(0, 0));
+await page.click('#goCare');
+await shot(page, 'screenshot-5-care-garden');
+await page.evaluate(() => document.getElementById('careband').scrollIntoView());
+await shot(page, 'screenshot-6-care-pandas');
 page = await open([{ e: 3, hp: 1 }]);
 await page.evaluate(() => { Math.random = () => 0.97; }); // Epic
 await page.click('#tap');
