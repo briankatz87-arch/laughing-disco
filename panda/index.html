@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panda Hatchery</title>
-<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with your pandas on the grass. A second screen is a berry garden for looking after the pandas: snacks, baths and playtime make them happy with floating hearts. An idle tapper, egg-hatching and pet-collecting game for young children. Made by BESK Gaming, with a support email.">
+<meta name="claude:search" content="A kids' clicker game about collecting pandas. Tap the big bamboo coin to earn coins, buy eggs at different prices, tap the egg until it cracks and hatch pandas of five rarities from Common to Legendary, then fill the panda collection book. Save up bamboo coins to unlock four special eggs: Ocean, Volcano, Candy and Galaxy. Bright cartoon meadow with your pandas on the grass. A second screen is a berry garden for looking after the pandas: animated snacks, bubble baths and ball games make them happy with floating hearts. An idle tapper, egg-hatching and pet-collecting game for young children. Made by BESK Gaming, with a support email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,9 +32,10 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto}
 
 /* screens */
-#nav{position:sticky;top:0;z-index:20;background:var(--line);display:flex;gap:10px;align-items:center;justify-content:center;padding:8px max(4vw,16px)}
-.tab{flex:1 1 0;max-width:280px;min-height:54px;border:3px solid #fff;border-radius:16px;background:transparent;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 10px;line-height:1.1}
-.tab svg{width:34px;height:34px;flex:none}
+#nav{position:sticky;top:0;z-index:20;background:var(--line);display:flex;align-items:center;justify-content:center;padding:8px max(4vw,16px)}
+#nav>*{margin:0 5px}
+.tab{flex:1 1 0;max-width:280px;min-height:54px;border:3px solid #fff;border-radius:16px;background:transparent;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;padding:4px 10px;line-height:1.1}
+.tab svg{margin-right:8px;width:34px;height:34px;flex:none}
 .tab[aria-pressed=true]{background:var(--acc);color:#2d2240}
 [hidden]{display:none!important}
 
@@ -150,23 +151,55 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
 #bush.shake{animation:sway .25s}
 @keyframes sway{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 #pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:14px}
-.pal{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px;text-align:center;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;gap:6px}
+.pal{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px;text-align:center;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column}
+.pal>*+*{margin-top:6px}.pal>:last-child{margin-top:auto}.pal .mood{padding-bottom:6px}
 .pal h3{font-size:18px}
 .pal .face{border:0;background:var(--card2);border-radius:16px;padding:12px 6px 4px;position:relative;display:block;width:100%}
 .pal .face>svg:first-child{width:min(120px,100%);display:block;margin:0 auto}
 .pal.glad .face{background:var(--glad)}
-.pal .buy{font-size:17px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:4px 6px}
+.pal .buy{font-size:17px;display:flex;align-items:center;justify-content:center;padding:4px 6px}
+.pal .buy span{margin:0 4px}
 .pal .buy:disabled{font-size:16px}
 .pal .buy svg{width:28px;height:28px;flex:none}.pal .buy svg:last-child{width:22px;height:22px}
 .mood{font-size:15px;color:var(--soft);font-weight:600;line-height:1.25}
-.pal .glee{min-height:54px;margin-top:auto;display:flex;flex-direction:column;justify-content:center;gap:4px;font-weight:600;font-size:15px;line-height:1.2}
-.glee .prog{margin:0}.glee .prog i{background:#ff5d8a}
+.pal .glee{min-height:54px;margin-top:auto;display:flex;flex-direction:column;justify-content:center;font-weight:600;font-size:15px;line-height:1.2}
+.glee .prog{margin:4px 0 0}.glee .prog i{background:#ff5d8a}
 .ht{position:absolute;width:20px;height:20px;pointer-events:none;animation:rise 2.6s ease-out infinite}
 .h1{left:10%;top:20%}.h2{right:8%;top:8%;width:26px;height:26px;animation-delay:-1.3s}
 .pet .ht{width:26%;height:auto}.pet .h1{left:-4%;top:4%}.pet .h2{right:-6%;top:-8%}
 @keyframes rise{0%{transform:translateY(16px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-22px) scale(1.1);opacity:0}}
 .burst{position:fixed;width:30px;height:30px;z-index:40;pointer-events:none;animation:burst .9s ease-out forwards}
 @keyframes burst{from{transform:translate(0,0) scale(.5)}to{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+/* care acts: each plays for ACT ms inside the panda's picture */
+.pal .face>svg.act:first-child{width:calc(100% + 16px);max-width:136px;margin:-12px 0 -4px;position:relative;left:50%;transform:translateX(-50%)}
+.act .scrub,.act .wave,.act .bub,.act .duck,.act .nod,.act .chew,.act .stalk,.act .seg,.act .crumb,.act .hop,.act .sway,.act .bx,.act .by,.act .roll{transform-box:fill-box;transform-origin:center}
+.act .scrub{animation:scrub .5s ease-in-out infinite}
+@keyframes scrub{25%{transform:translate(-1.5px,1px) rotate(-3deg)}75%{transform:translate(1.5px,1px) rotate(3deg)}}
+.act .wave{animation:wave 1s linear infinite}
+@keyframes wave{to{transform:translateX(-20px)}}
+.act .bub{animation:bub 1.6s ease-in infinite}
+@keyframes bub{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(4px,-52px) scale(1.15);opacity:0}}
+.act .duck{animation:duck 1s ease-in-out infinite}
+@keyframes duck{50%{transform:translateY(-3px) rotate(8deg)}}
+.act .nod{animation:nod .4s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(1.6px)}}
+.act .chew{animation:chew .4s ease-in-out infinite}
+@keyframes chew{50%{transform:scaleY(.35)}}
+.act .stalk{animation:munch 3.2s linear forwards}
+@keyframes munch{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(-11px)}50%,70%{transform:translateX(-22px)}75%,95%{transform:translateX(-33px)}100%{transform:translateX(-44px)}}
+.act .seg{animation:gone 3.2s linear forwards}
+@keyframes gone{0%,22%{opacity:1}23%,100%{opacity:0}}
+.act .crumb{animation:crumb .8s ease-in infinite}
+@keyframes crumb{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),24px) rotate(160deg);opacity:0}}
+.act .hop{animation:hop .8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.act .sway{animation:lean 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes lean{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.act .bx{animation:bx .8s linear infinite alternate}
+@keyframes bx{from{transform:translateX(0)}to{transform:translateX(80px)}}
+.act .by{animation:by .4s cubic-bezier(.2,.6,.5,1) infinite alternate}
+@keyframes by{from{transform:translateY(0)}to{transform:translateY(-66px)}}
+.act .roll{animation:spin .8s linear infinite}
 #nopals{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:24px;text-align:center;font-size:19px;font-weight:600}
 #nopals p{margin:0 0 14px}
 
@@ -412,6 +445,7 @@ function sprite(a,mood){
   s+=`<ellipse cx="50" cy="54" rx="3.4" ry="2.4" fill="${O}"/>`+(
     mood==='sad'?`<path d="M45 61.5 Q50 56.5 55 61.5" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/><path d="M33 37 L42 32.5 M67 37 L58 32.5" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/><path d="M34 53 C30.5 58 31 62 34 62 C37 62 37.5 58 34 53Z" fill="#6cc8ff" stroke="${O}" stroke-width="1.2"/>`
     :mood==='glad'?`<path d="M44 57.5 Q50 59 56 57.5 Q55 65 50 65 Q45 65 44 57.5Z" fill="#ff5d73" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`
+    :mood==='eat'?`<ellipse class="chew" cx="50" cy="60" rx="4.6" ry="4" fill="#ff5d73" stroke="${O}" stroke-width="1.8"/>`
     :`<path d="M45.5 57 Q47.7 60 50 57 Q52.3 60 54.5 57" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/>`);
   s+=`<ellipse cx="32" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/><ellipse cx="68" cy="56" rx="4" ry="2.4" fill="#ff7aa2" opacity=".6"/>`;
   // hats and top things
@@ -438,7 +472,7 @@ function sprite(a,mood){
   if(h('bubbles'))s+=[[86,40,4.4],[90,28,3.2],[85,17,2.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#dff4ff" stroke="${O}" stroke-width="1.3"/>`).join('');
   if((a.r>=3||h('sparkle'))&&!h('comet')&&!h('helmet'))s+=[[12,30,6],[88,38,5],[16,58,4],[86,10,4]].map(([x,y,r])=>`<path d="${star4(x,y,r)}" fill="#fff" stroke="${O}" stroke-width="1.2"/>`).join('');
   if(h('helmet'))s+=`<ellipse class="o" cx="50" cy="77" rx="24" ry="5" fill="#d6d2cc"/><circle cx="50" cy="42" r="37" fill="#bfeaff" fill-opacity=".28" stroke="${O}" stroke-width="2.4"/><path d="M26 30 Q32 16 44 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="${mood?mood==='sad'?'Sad ':'Happy ':''}${a.name}">${s}</svg>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${mood==='sad'?'Sad ':mood?'Happy ':''}${a.name}">${s}</svg>`;
 }
 
 let eid=0;
@@ -472,9 +506,32 @@ function bushSvg(frac){
 }
 // The three things a panda can ask for, in turn.
 const WISH=[
- {n:'Snack',say:'I am hungry!',svg:`<g transform="rotate(25 20 20)"><rect class="o" x="15" y="3" width="10" height="34" rx="3" fill="#7ccf4d"/><path d="M15 14H25M15 26H25" stroke="${O}" stroke-width="2"/></g><path class="o" d="M25 14 Q30 5 38 8 Q36 16 25 14Z" fill="#4db956"/>`},
- {n:'Bath',say:'I need a bath!',svg:`<path class="o" d="M4 21 H36 Q35 35 26 35 H14 Q5 35 4 21Z" fill="#5fc0f5"/><circle class="o" cx="12" cy="17" r="6" fill="#fff"/><circle class="o" cx="22" cy="14" r="7" fill="#fff"/><circle class="o" cx="30" cy="18" r="4.5" fill="#fff"/>`},
- {n:'Play',say:'Play with me!',svg:`<circle class="o" cx="20" cy="20" r="16" fill="#ffd23f"/><path d="M20 4 Q8 20 20 36 Q32 20 20 4Z" fill="#ff5d73" stroke="${O}" stroke-width="2"/><circle cx="20" cy="5.5" r="2.5" fill="#fff" stroke="${O}" stroke-width="1.6"/>`}];
+ {n:'Snack',now:'Munch, munch!',say:'I am hungry!',svg:`<g transform="rotate(25 20 20)"><rect class="o" x="15" y="3" width="10" height="34" rx="3" fill="#7ccf4d"/><path d="M15 14H25M15 26H25" stroke="${O}" stroke-width="2"/></g><path class="o" d="M25 14 Q30 5 38 8 Q36 16 25 14Z" fill="#4db956"/>`},
+ {n:'Bath',now:'Splish, splash!',say:'I need a bath!',svg:`<path class="o" d="M4 21 H36 Q35 35 26 35 H14 Q5 35 4 21Z" fill="#5fc0f5"/><circle class="o" cx="12" cy="17" r="6" fill="#fff"/><circle class="o" cx="22" cy="14" r="7" fill="#fff"/><circle class="o" cx="30" cy="18" r="4.5" fill="#fff"/>`},
+ {n:'Play',now:'Boing, boing!',say:'Play with me!',svg:`<circle class="o" cx="20" cy="20" r="16" fill="#ffd23f"/><path d="M20 4 Q8 20 20 36 Q32 20 20 4Z" fill="#ff5d73" stroke="${O}" stroke-width="2"/><circle cx="20" cy="5.5" r="2.5" fill="#fff" stroke="${O}" stroke-width="1.6"/>`}];
+// A panda in the middle of a care act. Drawn on the same 100 x 100 grid as sprite(), with room above for bubbles and the ball.
+function actSvg(a,w){
+  const panda=sprite(a,w===0?'eat':'glad').replace(/^<svg[^>]*>|<\/svg>$/g,''),dly=t=>`style="animation-delay:${t}s"`;
+  let s;
+  if(w===0){ // snack: a bamboo stick, eaten one piece at a time
+    s=`<g class="nod">${panda}</g><g transform="translate(51 61) rotate(32)"><g class="stalk">`+
+      [3,2,1,0].map(i=>`<g class="seg" ${dly(i*.8)}><rect class="o" x="${i*11}" y="-4.5" width="11" height="9" rx="2.5" fill="${i%2?'#6cc043':'#8bdc5c'}"/>${i===3?`<path class="o" d="M41 -4 Q42 -15 52 -16 Q53 -6 43 -3Z" fill="#4db956"/>`:''}</g>`).join('')+
+      `</g></g><ellipse class="o" cx="67" cy="73" rx="6.5" ry="6" fill="${(PAL[a.d]||[a.d])[0]}"/>`+
+      [[46,64,-9],[52,66,3],[56,63,10],[49,66,-3]].map(([x,y,dx],i)=>`<path class="crumb" style="--dx:${dx}px;animation-delay:${-i*.2}s" d="M${x} ${y} l4 -1.5 l-1 4Z" fill="#6cc043" stroke="${O}" stroke-width=".9"/>`).join('');
+  }else if(w===1){ // bath: tub, moving water, foam, a rubber duck and rising bubbles
+    const foam=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="1.6"/>`).join('')+l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r-.8}" fill="#fff"/>`).join('');
+    const bubble=([x,y,r],i)=>`<g class="bub" ${dly(-i*.23)}><circle cx="${x}" cy="${y}" r="${r}" fill="#dff4ff" fill-opacity=".85" stroke="#3a8fd0" stroke-width="1.4"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff"/></g>`;
+    s=`<ellipse class="o" cx="50" cy="68" rx="43" ry="8" fill="#8fdcff"/><g class="scrub"><g transform="translate(0 5)">${panda}</g>${foam([[40,22,5],[60,22,5],[50,18,7]])}</g>
+      <clipPath id="tub${a.id}"><path d="M7 68 H93 V82 H7Z"/></clipPath><path class="o" d="M20 94 L16 100 H25 L28 95Z M80 94 L84 100 H75 L72 95Z" fill="#ffcf33"/>
+      <path class="o" d="M7 72 Q9 97 28 97 H72 Q91 97 93 72Z" fill="#ff9ac0"/><path d="M14 80 Q17 91 29 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g clip-path="url(#tub${a.id})"><path class="wave" d="M-20 74 ${'q5 -5 10 0 t10 0 '.repeat(8)} V80 H-20Z" fill="#5fc0f5" stroke="${O}" stroke-width="1.6"/></g>
+      <rect class="o" x="3" y="77" width="94" height="7" rx="3.5" fill="#ffc2da"/>${foam([[13,75,5],[21,73,6],[29,76,4.5],[36,77,3.5]])}
+      <g class="duck"><path class="o" d="M66 72 Q66 80 76 80 Q87 80 88 69 Q83 73 78 71 Q80 62 73 61 Q66 61 66 67 L61 69 L66 71Z" fill="#ffd23f"/><path d="M66 66 L60 69 L66 71Z" fill="#ff8a1f" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="71" cy="66" r="1.5" fill="${O}"/></g>
+      ${[[12,60,5],[88,52,6],[24,40,4],[78,34,4.5],[4,44,3.5],[97,66,3.5],[36,58,3]].map(bubble).join('')}`;
+  }else // play: a beach ball thrown from paw to paw over the panda's head
+    s=`<g class="hop"><g class="sway">${panda}</g></g><g class="bx"><g class="by"><g class="roll"><circle class="o" cx="10" cy="72" r="11" fill="#ffd23f"/><path d="M10 61 Q1 72 10 83 Q19 72 10 61Z" fill="#ff5d73" stroke="${O}" stroke-width="1.6"/><path d="M-.5 69 Q4 72 4 80" fill="none" stroke="#3aa6ff" stroke-width="3"/><circle cx="10" cy="62.5" r="2" fill="#fff" stroke="${O}" stroke-width="1.2"/></g></g></g>`;
+  return `<svg class="act" viewBox="-8 -14 116 116" role="img" aria-label="${a.name}: ${WISH[w].now}">${s}</svg>`;
+}
 const wishSvg=w=>`<svg viewBox="0 0 40 40" aria-hidden="true">${w.svg}</svg>`;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en-US'):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace(/\.0$/,'')+'K':(n/1e6).toFixed(1).replace(/\.0$/,'')+'M'};
 const $=id=>document.getElementById(id);
@@ -575,15 +632,18 @@ function renderBush(){
   $('bh').textContent=S.bushTaps?`${left} more tap${left===1?'':'s'} for a berry!`:'Tap the berry bush!';
   $('bt').textContent=need;
 }
+const happy=a=>glad(a)&&!acting.has(a.id); // the garden cheers up once the act is over
 function renderCarePets(){
   // Sad and happy pandas both show, rarest first.
-  $('cpets').innerHTML=mine().sort((a,b)=>b.r-a.r||b.egg-a.egg).slice(0,8).map((a,i)=>`<div class="pet" style="left:${SPOTS[i][0]}%;bottom:${SPOTS[i][1]}%;animation-delay:${-i*.37}s">${sprite(a,glad(a)?'glad':'sad')}${glad(a)?hearts():''}</div>`).join('');
+  $('cpets').innerHTML=mine().sort((a,b)=>b.r-a.r||b.egg-a.egg).slice(0,8).map((a,i)=>`<div class="pet" style="left:${SPOTS[i][0]}%;bottom:${SPOTS[i][1]}%;animation-delay:${-i*.37}s">${sprite(a,happy(a)?'glad':'sad')}${happy(a)?hearts():''}</div>`).join('');
 }
-const wish=a=>WISH[((S.care[a.id]?.n||0)+a.id)%3];
+const wishId=a=>((S.care[a.id]?.n||0)+a.id)%3,wish=a=>WISH[wishId(a)];
+const ACT=3200; // ms that a care act plays
+const acting=new Map(); // panda id -> the act it is in the middle of
 function palCard(a){
-  const g=glad(a),w=wish(a);
-  return `<article class="pal${g?' glad':''}" id="pal${a.id}"><button class="face" data-pal="${a.id}" aria-label="${g?`Pet the happy ${a.name}`:`${w.n} for the sad ${a.name}`}">${sprite(a,g?'glad':'sad')}${g?hearts():''}</button>
-   <h3>${a.name}</h3>${g?`<span class="mood">Thank you!</span><div class="glee"><span class="left"></span><div class="prog"><i></i></div></div>`
+  const act=acting.get(a.id),busy=act!==undefined,g=busy||glad(a),w=wish(a);
+  return `<article class="pal${g?' glad':''}" id="pal${a.id}"><button class="face" data-pal="${a.id}" aria-label="${busy?`${a.name}: ${WISH[act].now}`:g?`Pet the happy ${a.name}`:`${w.n} for the sad ${a.name}`}">${busy?actSvg(a,act):sprite(a,g?'glad':'sad')+(g?hearts():'')}</button>
+   <h3>${a.name}</h3>${g?`<span class="mood">${busy?WISH[act].now:'Thank you!'}</span><div class="glee"><span class="left"></span><div class="prog"><i></i></div></div>`
    :`<span class="mood">${w.say}</span><button class="buy" data-pal="${a.id}">${wishSvg(w)}<span></span>${berrySvg()}</button>`}</article>`;
 }
 function updateCare(){
@@ -642,16 +702,26 @@ function heartBurst(el,n){
     d.style.setProperty('--dx',(Math.random()*150-75).toFixed()+'px');d.style.setProperty('--dy',(-40-Math.random()*90).toFixed()+'px');
     document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
 }
+const ACT_SOUND=[
+ ()=>{for(let i=0;i<8;i++)tone(150+i%2*50,.05,'square',.05,i*.4)},
+ ()=>{for(let i=0;i<12;i++)tone(500+Math.random()*700,.09,'sine',.08,i*.25)},
+ ()=>{for(let i=0;i<4;i++){tone(330,.1,'triangle',.12,i*.8);tone(495,.14,'triangle',.1,i*.8+.07)}}];
 function carePal(id){
   const a=P[id],cost=careCost(a);
-  if(!S.owned[id])return;
+  if(!S.owned[id]||acting.has(id))return;
   if(glad(a)){heartBurst($('pal'+id).querySelector('.face'),3);tone(784,.1);return} // petting is free
   if(S.berries<cost){tone(200,.12);return}
-  S.berries-=cost;S.care[id]={t:GLAD,n:(S.care[id]?.n||0)+1};
-  refreshPal(a);heartBurst($('pal'+id).querySelector('.face'),8);
+  const w=wishId(a);
+  S.berries-=cost;S.care[id]={t:GLAD,n:(S.care[id]?.n||0)+1};save();
+  acting.set(id,w);ACT_SOUND[w]();refreshPal(a);
+  setTimeout(()=>endAct(a),ACT);
+}
+function endAct(a){
+  acting.delete(a.id);
+  if(view!=='care'||!$('pal'+a.id))return;
+  refreshPal(a);heartBurst($('pal'+a.id).querySelector('.face'),8);
   [523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.12,i*.08));
-  if(mine().length>1&&gladCount()===mine().length){confetti(40);tone(1047,.3,'triangle',.13,.26)}
-  save();
+  if(!acting.size&&mine().length>1&&gladCount()===mine().length){confetti(40);tone(1047,.3,'triangle',.13,.26)}
 }
 function tickCare(dt){
   S.berries+=berryPerMin()/60*dt;
