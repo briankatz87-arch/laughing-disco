@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Panda Hatchery</string>
+    <string name="no_email_app">There is no email app on this tablet. You can write to the address from another device.</string>
+</resources>
